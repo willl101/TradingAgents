@@ -48,6 +48,36 @@ const (
 	ProductInternalError          = 5004001
 )
 
+var innererrCodeToName = map[int]string{
+	Success:                       "Success",
+	OpInvalidParams:               "OpInvalidParams",
+	MerchantNameEmpty:             "MerchantNameEmpty",
+	ShopNameEmpty:                 "ShopNameEmpty",
+	ProductNameEmpty:              "ProductNameEmpty",
+	MerchantIdEmpty:               "MerchantIdEmpty",
+	ShopIdEmpty:                   "ShopIdEmpty",
+	ProductIdEmpty:                "ProductIdEmpty",
+	MerchantInvalidParams:         "MerchantInvalidParams",
+	ShopInvalidParams:             "ShopInvalidParams",
+	ProductInvalidParams:          "ProductInvalidParams",
+	MerchantIdNotExist:            "MerchantIdNotExist",
+	ShopIdNotExist:                "ShopIdNotExist",
+	ProductIdNotExist:             "ProductIdNotExist",
+	MerchantNameExist:             "MerchantNameExist",
+	ShopNameExist:                 "ShopNameExist",
+	ProductSellingPriceGeOriginal: "ProductSellingPriceGeOriginal",
+	MerchantPermissionError:       "MerchantPermissionError",
+	ShopPermissionError:           "ShopPermissionError",
+	ProductPermissionError:        "ProductPermissionError",
+	Unknown:                       "Unknown",
+	OpInternalError:               "OpInternalError",
+	OpRawDataError:                "OpRawDataError",
+	RpcNoBaseRsp:                  "RpcNoBaseRsp",
+	MerchantInternalError:         "MerchantInternalError",
+	ShopInternalError:             "ShopInternalError",
+	ProductInternalError:          "ProductInternalError",
+}
+
 var DownstreamToInner = map[int32]int32{
 	1000001:  MerchantInvalidParams,
 	2000001:  ShopInvalidParams,

@@ -90,3 +90,10 @@ func GetErrSource(outCode string) string {
 		return "unknown"
 	}
 }
+
+func GetInnerErrName(code int) string {
+	if name, exists := innererrCodeToName[code]; exists {
+		return name
+	}
+	return "Unknown"
+}
