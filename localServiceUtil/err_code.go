@@ -1,0 +1,110 @@
+package localServiceUtil
+
+import "net/http"
+
+// out error codes
+const (
+	Ok                         = "ok"
+	InvalidParams              = "invalid_params"
+	InternalError              = "internal_error"
+	MerchantIdError            = "merchant_id_error"
+	ProductIdError             = "product_id_error"
+	ShopIdError                = "shop_id_error"
+	MerchantNameError          = "merchant_name_error"
+	ShopNameError              = "shop_name_error"
+	ProductNameError           = "product_name_error"
+	ProductSellingPriceInvalid = "product_selling_price_invalid"
+	PermissionError            = "permission_error"
+)
+
+// inner error codes
+const (
+	OpInvalidParams               = 4001001
+	MerchantNameEmpty             = 4001002
+	ShopNameEmpty                 = 4001003
+	ProductNameEmpty              = 4001004
+	MerchantIdEmpty               = 4001005
+	ShopIdEmpty                   = 4001006
+	ProductIdEmpty                = 4001007
+	MerchantInvalidParams         = 4002001
+	ShopInvalidParams             = 4003001
+	ProductInvalidParams          = 4004001
+	MerchantIdNotExist            = 4002002
+	ShopIdNotExist                = 4003002
+	ProductIdNotExist             = 4004002
+	MerchantNameExist             = 4002003
+	ShopNameExist                 = 4003003
+	ProductSellingPriceGeOriginal = 4004004
+	MerchantPermissionError       = 4032001
+	ShopPermissionError           = 4033001
+	ProductPermissionError        = 4034001
+	Unknown                       = 5000000
+	OpInternalError               = 5001001
+	OpRawDataError                = 5001002
+	RpcNoBaseRsp                  = 5001003
+	MerchantInternalError         = 5002001
+	ShopInternalError             = 5003001
+	ProductInternalError          = 5004001
+)
+
+var DownstreamToInner = map[int32]int32{
+	1000001:  MerchantInvalidParams,
+	2000001:  ShopInvalidParams,
+	-9990000: ProductInvalidParams,
+	1001004:  MerchantNameExist,
+	2001005:  ShopNameExist,
+	-8000228: ProductSellingPriceGeOriginal,
+	1000002:  MerchantPermissionError,
+	2000002:  ShopPermissionError,
+	-8000232: ProductPermissionError,
+	-8000224: ProductPermissionError,
+	1009999:  MerchantInternalError,
+	1001001:  ShopInternalError,
+	2001002:  ShopInternalError,
+	2001003:  ShopInternalError,
+	1001006:  ShopInternalError,
+	2001007:  ShopInternalError,
+	2009999:  ShopInternalError,
+	-9990001: ProductInternalError,
+}
+var InnerToOut = map[int32]string{
+	OpInvalidParams:               InvalidParams,
+	MerchantInvalidParams:         InvalidParams,
+	ShopInvalidParams:             InvalidParams,
+	ProductInvalidParams:          InvalidParams,
+	MerchantNameEmpty:             MerchantNameError,
+	MerchantNameExist:             MerchantNameError,
+	ShopNameEmpty:                 ShopNameError,
+	ShopNameExist:                 ShopNameError,
+	ProductNameEmpty:              ProductNameError,
+	MerchantIdEmpty:               MerchantIdError,
+	MerchantIdNotExist:            MerchantIdError,
+	ShopIdEmpty:                   ShopIdError,
+	ShopIdNotExist:                ShopIdError,
+	ProductIdEmpty:                ProductIdError,
+	ProductIdNotExist:             ProductIdError,
+	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
+	MerchantPermissionError:       PermissionError,
+	ShopPermissionError:           PermissionError,
+	ProductPermissionError:        PermissionError,
+	Unknown:                       InternalError,
+	OpInternalError:               InternalError,
+	OpRawDataError:                InternalError,
+	RpcNoBaseRsp:                  InternalError,
+	MerchantInternalError:         InternalError,
+	ShopInternalError:             InternalError,
+	ProductInternalError:          InternalError,
+}
+var OutToHttp = map[string]int32{
+	Ok:                         http.StatusOK,
+	InvalidParams:              http.StatusBadRequest,
+	MerchantIdError:            http.StatusBadRequest,
+	ShopIdError:                http.StatusBadRequest,
+	ProductIdError:             http.StatusBadRequest,
+	MerchantNameError:          http.StatusBadRequest,
+	ShopNameError:              http.StatusBadRequest,
+	ProductNameError:           http.StatusBadRequest,
+	ProductSellingPriceInvalid: http.StatusBadRequest,
+	PermissionError:            http.StatusForbidden,
+	InternalError:              http.StatusInternalServerError,
+}

@@ -1,0 +1,67 @@
+package localServiceUtil
+
+import (
+	"code.byted.org/gopkg/lang/conv"
+	"code.byted.org/overpass/ttop_local_platform/kitex_gen/ttop/local/platform"
+	"net/http"
+)
+
+func NewOpError(errorCode string, errorMessage string, httpStatusCode int32) *platform.ErrorStruct {
+	return &platform.ErrorStruct{
+		Code:           conv.StringPtr(errorCode),
+		Message:        conv.StringPtr(errorMessage),
+		HttpStatusCode: conv.Int32Ptr(httpStatusCode),
+	}
+}
+
+func NewOpInternalErrStruct() *platform.ErrorStruct {
+	return &platform.ErrorStruct{
+
+		Code:           conv.StringPtr(InternalError),
+		Message:        conv.StringPtr(InternalError),
+		HttpStatusCode: conv.Int32Ptr(int32(http.StatusInternalServerError)),
+	}
+}
+func NewOpDefaultError() *platform.ErrorStruct {
+	return &platform.ErrorStruct{
+		Code:           conv.StringPtr(Ok),
+		Message:        conv.StringPtr(Ok),
+		HttpStatusCode: conv.Int32Ptr(int32(http.StatusOK)),
+	}
+}
+
+type ErrorCodeDetails struct {
+	DownstreamCode int32
+	InnerCode      int32
+	OutCode        string
+	HttpCode       int32
+}
+
+type ErrorCodes struct {
+	DownstreamToInner map[int32]int32
+	InnerToOut        map[int32]string
+	OutToHttp         map[string]int32
+}
+
+func GetInnerCode(downstreamCode int32) int32 {
+	if statusCode, exists := DownstreamToInner[downstreamCode]; exists {
+		return statusCode
+	}
+	return Unknown
+}
+
+func GetOutCode(downstreamCode int32) string {
+	statusCode := GetInnerCode(downstreamCode)
+	if outCode, exists := InnerToOut[statusCode]; exists {
+		return outCode
+	}
+	return InternalError
+}
+
+func GetHttpCode(downstreamCode int32) int32 {
+	outCode := GetOutCode(downstreamCode)
+	if httpCode, exists := OutToHttp[outCode]; exists {
+		return httpCode
+	}
+	return http.StatusInternalServerError
+}
