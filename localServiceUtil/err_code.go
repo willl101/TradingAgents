@@ -69,6 +69,7 @@ var DownstreamToInner = map[int32]int32{
 	-9990001: ProductInternalError,
 }
 var InnerToOut = map[int32]string{
+	Success:                       Ok,
 	OpInvalidParams:               InvalidParams,
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
