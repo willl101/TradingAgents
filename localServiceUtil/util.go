@@ -65,3 +65,10 @@ func GetHttpCode(downstreamCode int32) int32 {
 	}
 	return http.StatusInternalServerError
 }
+
+func ConvertInnerToOut(innerCode int32) string {
+	if outCode, exists := InnerToOut[innerCode]; exists {
+		return outCode
+	}
+	return InternalError
+}
