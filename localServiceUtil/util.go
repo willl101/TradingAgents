@@ -72,3 +72,21 @@ func ConvertInnerToOut(innerCode int32) string {
 	}
 	return InternalError
 }
+
+func GetErrSource(outCode string) string {
+	if len(outCode) < 4 {
+		return "unknown"
+	}
+	switch outCode[3] {
+	case '1':
+		return "OP"
+	case '2':
+		return "Merchant"
+	case '3':
+		return "Shop"
+	case '4':
+		return "Product"
+	default:
+		return "unknown"
+	}
+}
