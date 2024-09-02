@@ -19,6 +19,7 @@ const (
 
 // inner error codes
 const (
+	Success                       = 0
 	OpInvalidParams               = 4001001
 	MerchantNameEmpty             = 4001002
 	ShopNameEmpty                 = 4001003
