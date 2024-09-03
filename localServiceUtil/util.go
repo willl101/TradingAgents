@@ -4,6 +4,7 @@ import (
 	"code.byted.org/gopkg/lang/conv"
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/ttop/local/platform"
 	"net/http"
+	"strconv"
 )
 
 func NewOpError(errorCode string, errorMessage string, httpStatusCode int32) *platform.ErrorStruct {
@@ -73,11 +74,16 @@ func ConvertInnerToOut(innerCode int32) string {
 	return InternalError
 }
 
-func GetErrSource(outCode string) string {
-	if len(outCode) < 4 {
-		return "unknown"
+func GetErrSource(innerCode int) string {
+	codeStr := strconv.Itoa(innerCode)
+
+	if len(codeStr) < 4 {
+		return "Unknown"
 	}
-	switch outCode[3] {
+
+	fourthChar := codeStr[3]
+
+	switch fourthChar {
 	case '1':
 		return "OP"
 	case '2':
@@ -87,7 +93,7 @@ func GetErrSource(outCode string) string {
 	case '4':
 		return "Product"
 	default:
-		return "unknown"
+		return "Unknown"
 	}
 }
 
