@@ -97,7 +97,7 @@ func GetErrSource(innerCode int) string {
 	}
 }
 
-func GetInnerErrName(code int) string {
+func GetInnerErrName(code int32) string {
 	if name, exists := innererrCodeToName[code]; exists {
 		return name
 	}

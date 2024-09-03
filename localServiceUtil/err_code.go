@@ -48,7 +48,7 @@ const (
 	ProductInternalError          = 5004001
 )
 
-var innererrCodeToName = map[int]string{
+var innererrCodeToName = map[int32]string{
 	Success:                       "Success",
 	OpInvalidParams:               "OpInvalidParams",
 	MerchantNameEmpty:             "MerchantNameEmpty",
