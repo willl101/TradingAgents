@@ -3,8 +3,8 @@ package localServiceUtil
 import (
 	"code.byted.org/gopkg/lang/conv"
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/ttop/local/platform"
+	"fmt"
 	"net/http"
-	"strconv"
 )
 
 func NewOpError(errorCode string, errorMessage string, httpStatusCode int32) *platform.ErrorStruct {
@@ -74,8 +74,8 @@ func ConvertInnerToOut(innerCode int32) string {
 	return InternalError
 }
 
-func GetErrSource(innerCode int) string {
-	codeStr := strconv.Itoa(innerCode)
+func GetErrSource(innerCode int32) string {
+	codeStr := fmt.Sprintf("%d", innerCode)
 
 	if len(codeStr) < 4 {
 		return "Unknown"
