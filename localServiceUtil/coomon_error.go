@@ -2,7 +2,6 @@ package localServiceUtil
 
 import (
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/base"
-	"code.byted.org/tiktok/ttop_local_service_common.git/localServiceUtil"
 	"errors"
 )
 
@@ -43,7 +42,7 @@ func GenBaseResp(err error) *base.BaseResp {
 		}
 	}
 	return &base.BaseResp{
-		StatusCode:    localServiceUtil.Unknown,
+		StatusCode:    Unknown,
 		StatusMessage: err.Error(),
 	}
 }
