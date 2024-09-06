@@ -2,21 +2,6 @@ package localServiceUtil
 
 import "net/http"
 
-// out error codes
-const (
-	Ok                         = "ok"
-	InvalidParams              = "invalid_params"
-	InternalError              = "internal_error"
-	MerchantIdError            = "merchant_id_error"
-	ProductIdError             = "product_id_error"
-	ShopIdError                = "shop_id_error"
-	MerchantNameError          = "merchant_name_error"
-	ShopNameError              = "shop_name_error"
-	ProductNameError           = "product_name_error"
-	ProductSellingPriceInvalid = "product_selling_price_invalid"
-	PermissionError            = "permission_error"
-)
-
 // inner error codes
 const (
 	Success                       = 0
@@ -82,22 +67,41 @@ var DownstreamToInner = map[int32]int32{
 	1000001:  MerchantInvalidParams,
 	2000001:  ShopInvalidParams,
 	-9990000: ProductInvalidParams,
+	-9990001: ProductInvalidParams,
+	-9990100: ProductInvalidParams,
 	1001004:  MerchantNameExist,
 	2001005:  ShopNameExist,
+	-8000001: ProductIdEmpty,
 	-8000228: ProductSellingPriceGeOriginal,
 	1000002:  MerchantPermissionError,
 	2000002:  ShopPermissionError,
 	-8000232: ProductPermissionError,
 	-8000224: ProductPermissionError,
+	1001001:  MerchantInternalError,
+	1001006:  MerchantInternalError,
 	1009999:  MerchantInternalError,
-	1001001:  ShopInternalError,
 	2001002:  ShopInternalError,
 	2001003:  ShopInternalError,
-	1001006:  ShopInternalError,
 	2001007:  ShopInternalError,
 	2009999:  ShopInternalError,
-	-9990001: ProductInternalError,
+	-99999:   ProductInternalError,
 }
+
+// out error codes
+const (
+	Ok                         = "ok"
+	InvalidParams              = "invalid_params"
+	InternalError              = "internal_error"
+	MerchantIdError            = "merchant_id_error"
+	ProductIdError             = "product_id_error"
+	ShopIdError                = "shop_id_error"
+	MerchantNameError          = "merchant_name_error"
+	ShopNameError              = "shop_name_error"
+	ProductNameError           = "product_name_error"
+	ProductSellingPriceInvalid = "product_selling_price_invalid"
+	PermissionError            = "permission_error"
+)
+
 var InnerToOut = map[int32]string{
 	Success:                       Ok,
 	OpInvalidParams:               InvalidParams,
