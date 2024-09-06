@@ -75,8 +75,11 @@ func ConvertInnerToOut(innerCode int32) string {
 }
 
 func GetErrSource(innerCode int32) string {
-	codeStr := fmt.Sprintf("%d", innerCode)
+	if innerCode == 0 {
+		return "Success"
+	}
 
+	codeStr := fmt.Sprintf("%d", innerCode)
 	if len(codeStr) < 4 {
 		return "Unknown"
 	}
