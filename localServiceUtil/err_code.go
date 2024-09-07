@@ -12,6 +12,7 @@ const (
 	MerchantIdEmpty               = 4001005
 	ShopIdEmpty                   = 4001006
 	ProductIdEmpty                = 4001007
+	VersionNotNewerThanCurrent    = 4001008
 	MerchantInvalidParams         = 4002001
 	ShopInvalidParams             = 4003001
 	ProductInvalidParams          = 4004001
@@ -61,6 +62,7 @@ var innererrCodeToName = map[int32]string{
 	MerchantInternalError:         "MerchantInternalError",
 	ShopInternalError:             "ShopInternalError",
 	ProductInternalError:          "ProductInternalError",
+	VersionNotNewerThanCurrent:    "version_not_newer_than_current",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -100,6 +102,7 @@ const (
 	ProductNameError           = "product_name_error"
 	ProductSellingPriceInvalid = "product_selling_price_invalid"
 	PermissionError            = "permission_error"
+	VersionError               = "version_error"
 )
 
 var InnerToOut = map[int32]string{
@@ -120,6 +123,7 @@ var InnerToOut = map[int32]string{
 	ProductIdEmpty:                ProductIdError,
 	ProductIdNotExist:             ProductIdError,
 	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
+	VersionNotNewerThanCurrent:    VersionError,
 	MerchantPermissionError:       PermissionError,
 	ShopPermissionError:           PermissionError,
 	ProductPermissionError:        PermissionError,
@@ -141,6 +145,7 @@ var OutToHttp = map[string]int32{
 	ShopNameError:              http.StatusBadRequest,
 	ProductNameError:           http.StatusBadRequest,
 	ProductSellingPriceInvalid: http.StatusBadRequest,
+	VersionError:               http.StatusBadRequest,
 	PermissionError:            http.StatusForbidden,
 	InternalError:              http.StatusInternalServerError,
 }
