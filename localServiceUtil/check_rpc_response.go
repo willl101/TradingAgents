@@ -12,7 +12,7 @@ func CheckRpcResponse(rsp interface{}, err error) error {
 			case rpc_error.RPC_FAILED: // 原来: resp = nil , err != nil, overpass: resp = nil , err = RPCError{err}
 				return overpassErr.OriginalErr //
 			case rpc_error.RPC_RESP_IS_NIL: // 原来：resp = nil , err = nil, overpass: resp = nil , err =RPCError{}
-				return nil
+				return &CommonError{errCode: RpcNoRsp, errMsg: "rpc resp is nil"}
 			case rpc_error.RPC_STATUS_CODE_NOT_ZERO: // 原来: resp.StatusCode != 0 , err = nil, overpass: resp = nil, err = RPCError{StatusCode}
 				if overpassErr != nil {
 					statusCode, statusMsg := overpassErr.BizStatusCode, overpassErr.BizStatusMessage

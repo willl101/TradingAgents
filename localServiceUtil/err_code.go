@@ -29,6 +29,7 @@ const (
 	OpInternalError               = 5001001
 	OpRawDataError                = 5001002
 	RpcNoBaseRsp                  = 5001003
+	RpcNoRsp                      = 5001004
 	MerchantInternalError         = 5002001
 	ShopInternalError             = 5003001
 	ProductInternalError          = 5004001
@@ -58,6 +59,7 @@ var innererrCodeToName = map[int32]string{
 	Unknown:                       "Unknown",
 	OpInternalError:               "OpInternalError",
 	OpRawDataError:                "OpRawDataError",
+	RpcNoRsp:                      "RpcNoRsp",
 	RpcNoBaseRsp:                  "RpcNoBaseRsp",
 	MerchantInternalError:         "MerchantInternalError",
 	ShopInternalError:             "ShopInternalError",
@@ -130,6 +132,7 @@ var InnerToOut = map[int32]string{
 	Unknown:                       InternalError,
 	OpInternalError:               InternalError,
 	OpRawDataError:                InternalError,
+	RpcNoRsp:                      InternalError,
 	RpcNoBaseRsp:                  InternalError,
 	MerchantInternalError:         InternalError,
 	ShopInternalError:             InternalError,
