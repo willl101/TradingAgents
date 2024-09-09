@@ -78,11 +78,10 @@ func GetErrSource(innerCode int32) string {
 	if innerCode == 0 {
 		return "Success"
 	}
-
-	codeStr := fmt.Sprintf("%d", innerCode)
-	if len(codeStr) < 4 {
+	if _, exists := InnerToOut[innerCode]; !exists {
 		return "Unknown"
 	}
+	codeStr := fmt.Sprintf("%d", innerCode)
 
 	fourthChar := codeStr[3]
 
@@ -101,7 +100,7 @@ func GetErrSource(innerCode int32) string {
 }
 
 func GetInnerErrName(code int32) string {
-	if name, exists := innererrCodeToName[code]; exists {
+	if name, exists := innerToName[code]; exists {
 		return name
 	}
 	return "Unknown"
