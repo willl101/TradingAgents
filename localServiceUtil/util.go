@@ -74,6 +74,18 @@ func ConvertInnerToOut(innerCode int32) string {
 	return InternalError
 }
 
+func ConvertInnerToHttpCode(innerCode int32) int32 {
+	outCode, exists := InnerToOut[innerCode]
+	if !exists {
+		return http.StatusInternalServerError
+	}
+	httpCode, exists := OutToHttp[outCode]
+	if !exists {
+		return http.StatusInternalServerError
+	}
+	return httpCode
+}
+
 func GetErrSource(innerCode int32) string {
 	if innerCode == 0 {
 		return "Success"
