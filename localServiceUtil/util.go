@@ -127,16 +127,22 @@ func GetOutMsg(code string) string {
 }
 
 func GenErrorStruct(outCode string, message string) *platform.ErrorStruct {
-	outMsg := message
+	outMsg := GenOutMsg(outCode, message)
 	httpCode := OutToHttp[outCode]
-	if httpCode == http.StatusInternalServerError {
-		outMsg = GetOutMsg(outCode)
-	}
 	return &platform.ErrorStruct{
 		Code:           conv.StringPtr(outCode),
 		Message:        conv.StringPtr(outMsg),
 		HttpStatusCode: conv.Int32Ptr(httpCode),
 	}
+}
+
+func GenOutMsg(outCode string, message string) string {
+	outMsg := message
+	httpCode := OutToHttp[outCode]
+	if httpCode == http.StatusInternalServerError || len(message) == 0 {
+		outMsg = GetOutMsg(outCode)
+	}
+	return outMsg
 }
 
 func GenBaseResp(innerCode int32, message string) *base.BaseResp {
