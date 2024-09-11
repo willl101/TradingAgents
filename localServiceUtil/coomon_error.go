@@ -1,10 +1,5 @@
 package localServiceUtil
 
-import (
-	"code.byted.org/overpass/ttop_local_platform/kitex_gen/base"
-	"errors"
-)
-
 type CommonError struct {
 	errCode    int32
 	errMsg     string
@@ -25,24 +20,4 @@ func (err CommonError) ErrorCode() int32 {
 
 func ThrowError(innerErrCode int32, errMsg string) error {
 	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
-}
-
-func GenBaseResp(err error) *base.BaseResp {
-	if err == nil {
-		return &base.BaseResp{
-			StatusMessage: "success",
-			StatusCode:    0,
-		}
-	}
-	var ticketError CommonError
-	if errors.As(err, &ticketError) {
-		return &base.BaseResp{
-			StatusCode:    ticketError.ErrorCode(),
-			StatusMessage: ticketError.Error(),
-		}
-	}
-	return &base.BaseResp{
-		StatusCode:    Unknown,
-		StatusMessage: err.Error(),
-	}
 }

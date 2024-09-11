@@ -2,6 +2,7 @@ package localServiceUtil
 
 import (
 	"code.byted.org/gopkg/lang/conv"
+	"code.byted.org/overpass/ttop_local_platform/kitex_gen/base"
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/ttop/local/platform"
 	"fmt"
 	"net/http"
@@ -123,4 +124,21 @@ func GetOutMsg(code string) string {
 		return msg
 	}
 	return "Unknown"
+}
+
+func GenErrorStruct(outCode string) *platform.ErrorStruct {
+	outMsg := GetOutMsg(outCode)
+	httpCode := OutToHttp[outCode]
+	return &platform.ErrorStruct{
+		Code:           conv.StringPtr(outCode),
+		Message:        conv.StringPtr(outMsg),
+		HttpStatusCode: conv.Int32Ptr(httpCode),
+	}
+}
+
+func GenBaseResp(innerCode int32, message string) *base.BaseResp {
+	return &base.BaseResp{
+		StatusCode:    innerCode,
+		StatusMessage: message,
+	}
 }
