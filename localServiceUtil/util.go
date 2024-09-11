@@ -126,9 +126,12 @@ func GetOutMsg(code string) string {
 	return "Unknown"
 }
 
-func GenErrorStruct(outCode string) *platform.ErrorStruct {
-	outMsg := GetOutMsg(outCode)
+func GenErrorStruct(outCode string, message string) *platform.ErrorStruct {
+	outMsg := message
 	httpCode := OutToHttp[outCode]
+	if httpCode == http.StatusInternalServerError {
+		outMsg = GetOutMsg(outCode)
+	}
 	return &platform.ErrorStruct{
 		Code:           conv.StringPtr(outCode),
 		Message:        conv.StringPtr(outMsg),
