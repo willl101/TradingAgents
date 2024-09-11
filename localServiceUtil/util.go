@@ -117,3 +117,10 @@ func GetInnerErrName(code int32) string {
 	}
 	return "Unknown"
 }
+
+func GetOutMsg(code string) string {
+	if msg, exists := OutToMsg[code]; exists {
+		return msg
+	}
+	return "Unknown"
+}

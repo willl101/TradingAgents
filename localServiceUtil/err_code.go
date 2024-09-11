@@ -64,7 +64,7 @@ var innerToName = map[int32]string{
 	MerchantInternalError:         "MerchantInternalError",
 	ShopInternalError:             "ShopInternalError",
 	ProductInternalError:          "ProductInternalError",
-	VersionNotNewerThanCurrent:    "version_not_newer_than_current",
+	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -106,6 +106,21 @@ const (
 	PermissionError            = "permission_error"
 	VersionError               = "version_error"
 )
+
+var OutToMsg = map[string]string{
+	Ok:                         "Everything is OK",
+	InvalidParams:              "Invalid parameters provided",
+	InternalError:              "Internal server error",
+	MerchantIdError:            "merchant_id is missing or invalid",
+	ProductIdError:             "product_id is missing or invalid",
+	ShopIdError:                "shop_id is missing or invalid",
+	MerchantNameError:          "merchant_name is missing or invalid",
+	ShopNameError:              "shop_name is missing or invalid",
+	ProductNameError:           "product_name is missing or invalid",
+	ProductSellingPriceInvalid: "Product selling price is higher than original price",
+	PermissionError:            "Permission denied",
+	VersionError:               "Version not newer than current",
+}
 
 var InnerToOut = map[int32]string{
 	Success:                       Ok,
