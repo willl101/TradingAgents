@@ -72,8 +72,11 @@ var innerToName = map[int32]string{
 var DownstreamToInner = map[int32]int32{
 	1000001:  MerchantInvalidParams,
 	2000001:  ShopInvalidParams,
+	2001007:  ShopInvalidParams,
 	-9990000: ProductInvalidParams,
+	4000002:  ProductInvalidParams,
 	-9990001: ProductInvalidParams,
+	4000001:  ProductInvalidParams,
 	-9990100: ProductInvalidParams,
 	1001004:  MerchantNameExist,
 	2001005:  ShopNameExist,
@@ -82,15 +85,17 @@ var DownstreamToInner = map[int32]int32{
 	1000002:  MerchantPermissionError,
 	2000002:  ShopPermissionError,
 	-8000232: ProductPermissionError,
+	4000007:  ProductPermissionError,
 	-8000224: ProductPermissionError,
+	4000004:  ProductPermissionError,
 	1001001:  MerchantInternalError,
 	1001006:  MerchantInternalError,
 	1009999:  MerchantInternalError,
 	2001002:  ShopInternalError,
 	2001003:  ShopInternalError,
-	2001007:  ShopInternalError,
 	2009999:  ShopInternalError,
 	-99999:   ProductInternalError,
+	4009999:  ProductInternalError,
 }
 
 // out error codes
