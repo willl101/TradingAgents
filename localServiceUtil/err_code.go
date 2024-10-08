@@ -1,0 +1,177 @@
+package localServiceUtil
+
+import "net/http"
+
+// inner error codes
+const (
+	Success                       = 0
+	OpInvalidParams               = 4001001
+	MerchantNameEmpty             = 4001002
+	ShopNameEmpty                 = 4001003
+	ProductNameEmpty              = 4001004
+	MerchantIdEmpty               = 4001005
+	ShopIdEmpty                   = 4001006
+	ProductIdEmpty                = 4001007
+	VersionNotNewerThanCurrent    = 4001008
+	MerchantInvalidParams         = 4002001
+	ShopInvalidParams             = 4003001
+	ProductInvalidParams          = 4004001
+	MerchantIdNotExist            = 4002002
+	ShopIdNotExist                = 4003002
+	ProductIdNotExist             = 4004002
+	MerchantNameExist             = 4002003
+	ShopNameExist                 = 4003003
+	ProductSellingPriceGeOriginal = 4004004
+	MerchantPermissionError       = 4032001
+	ShopPermissionError           = 4033001
+	ProductPermissionError        = 4034001
+	Unknown                       = 5000000
+	OpInternalError               = 5001001
+	OpRawDataError                = 5001002
+	RpcNoBaseRsp                  = 5001003
+	RpcNoRsp                      = 5001004
+	RpcFail                       = 5001005
+	MerchantInternalError         = 5002001
+	ShopInternalError             = 5003001
+	ProductInternalError          = 5004001
+)
+
+var innerToName = map[int32]string{
+	Success:                       "Success",
+	OpInvalidParams:               "OpInvalidParams",
+	MerchantNameEmpty:             "MerchantNameEmpty",
+	ShopNameEmpty:                 "ShopNameEmpty",
+	ProductNameEmpty:              "ProductNameEmpty",
+	MerchantIdEmpty:               "MerchantIdEmpty",
+	ShopIdEmpty:                   "ShopIdEmpty",
+	ProductIdEmpty:                "ProductIdEmpty",
+	MerchantInvalidParams:         "MerchantInvalidParams",
+	ShopInvalidParams:             "ShopInvalidParams",
+	ProductInvalidParams:          "ProductInvalidParams",
+	MerchantIdNotExist:            "MerchantIdNotExist",
+	ShopIdNotExist:                "ShopIdNotExist",
+	ProductIdNotExist:             "ProductIdNotExist",
+	MerchantNameExist:             "MerchantNameExist",
+	ShopNameExist:                 "ShopNameExist",
+	ProductSellingPriceGeOriginal: "ProductSellingPriceGeOriginal",
+	MerchantPermissionError:       "MerchantPermissionError",
+	ShopPermissionError:           "ShopPermissionError",
+	ProductPermissionError:        "ProductPermissionError",
+	Unknown:                       "Unknown",
+	OpInternalError:               "OpInternalError",
+	OpRawDataError:                "OpRawDataError",
+	RpcNoRsp:                      "RpcNoRsp",
+	RpcNoBaseRsp:                  "RpcNoBaseRsp",
+	RpcFail:                       "RpcFail",
+	MerchantInternalError:         "MerchantInternalError",
+	ShopInternalError:             "ShopInternalError",
+	ProductInternalError:          "ProductInternalError",
+	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
+}
+
+var DownstreamToInner = map[int32]int32{
+	1000001:  MerchantInvalidParams,
+	2000001:  ShopInvalidParams,
+	2001007:  ShopInvalidParams,
+	-9990000: ProductInvalidParams,
+	4000002:  ProductInvalidParams,
+	-9990001: ProductInvalidParams,
+	4000001:  ProductInvalidParams,
+	-9990100: ProductInvalidParams,
+	1001004:  MerchantNameExist,
+	2001005:  ShopNameExist,
+	-8000001: ProductIdEmpty,
+	-8000228: ProductSellingPriceGeOriginal,
+	1000002:  MerchantPermissionError,
+	2000002:  ShopPermissionError,
+	-8000232: ProductPermissionError,
+	4000007:  ProductPermissionError,
+	-8000224: ProductPermissionError,
+	4000004:  ProductPermissionError,
+	1001001:  MerchantInternalError,
+	1001006:  MerchantInternalError,
+	1009999:  MerchantInternalError,
+	2001002:  ShopInternalError,
+	2001003:  ShopInternalError,
+	2009999:  ShopInternalError,
+	-99999:   ProductInternalError,
+	4009999:  ProductInternalError,
+}
+
+// out error codes
+const (
+	Ok                         = "ok"
+	InvalidParams              = "invalid_params"
+	InternalError              = "internal_error"
+	MerchantIdError            = "merchant_id_error"
+	ProductIdError             = "product_id_error"
+	ShopIdError                = "shop_id_error"
+	MerchantNameError          = "merchant_name_error"
+	ShopNameError              = "shop_name_error"
+	ProductNameError           = "product_name_error"
+	ProductSellingPriceInvalid = "product_selling_price_invalid"
+	PermissionError            = "permission_error"
+	VersionError               = "version_error"
+)
+
+var OutToMsg = map[string]string{
+	Ok:                         "Everything is OK",
+	InvalidParams:              "Invalid parameters provided",
+	InternalError:              "Internal server error",
+	MerchantIdError:            "merchant_id is missing or invalid",
+	ProductIdError:             "product_id is missing or invalid",
+	ShopIdError:                "shop_id is missing or invalid",
+	MerchantNameError:          "merchant_name is missing or invalid",
+	ShopNameError:              "shop_name is missing or invalid",
+	ProductNameError:           "product_name is missing or invalid",
+	ProductSellingPriceInvalid: "Product selling price is higher than original price",
+	PermissionError:            "Permission denied",
+	VersionError:               "Version not newer than current",
+}
+
+var InnerToOut = map[int32]string{
+	Success:                       Ok,
+	OpInvalidParams:               InvalidParams,
+	MerchantInvalidParams:         InvalidParams,
+	ShopInvalidParams:             InvalidParams,
+	ProductInvalidParams:          InvalidParams,
+	MerchantNameEmpty:             MerchantNameError,
+	MerchantNameExist:             MerchantNameError,
+	ShopNameEmpty:                 ShopNameError,
+	ShopNameExist:                 ShopNameError,
+	ProductNameEmpty:              ProductNameError,
+	MerchantIdEmpty:               MerchantIdError,
+	MerchantIdNotExist:            MerchantIdError,
+	ShopIdEmpty:                   ShopIdError,
+	ShopIdNotExist:                ShopIdError,
+	ProductIdEmpty:                ProductIdError,
+	ProductIdNotExist:             ProductIdError,
+	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
+	VersionNotNewerThanCurrent:    VersionError,
+	MerchantPermissionError:       PermissionError,
+	ShopPermissionError:           PermissionError,
+	ProductPermissionError:        PermissionError,
+	Unknown:                       InternalError,
+	OpInternalError:               InternalError,
+	OpRawDataError:                InternalError,
+	RpcNoRsp:                      InternalError,
+	RpcNoBaseRsp:                  InternalError,
+	RpcFail:                       InternalError,
+	MerchantInternalError:         InternalError,
+	ShopInternalError:             InternalError,
+	ProductInternalError:          InternalError,
+}
+var OutToHttp = map[string]int32{
+	Ok:                         http.StatusOK,
+	InvalidParams:              http.StatusBadRequest,
+	MerchantIdError:            http.StatusBadRequest,
+	ShopIdError:                http.StatusBadRequest,
+	ProductIdError:             http.StatusBadRequest,
+	MerchantNameError:          http.StatusBadRequest,
+	ShopNameError:              http.StatusBadRequest,
+	ProductNameError:           http.StatusBadRequest,
+	ProductSellingPriceInvalid: http.StatusBadRequest,
+	VersionError:               http.StatusBadRequest,
+	PermissionError:            http.StatusForbidden,
+	InternalError:              http.StatusInternalServerError,
+}
