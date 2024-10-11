@@ -91,6 +91,7 @@ var DownstreamToInner = map[int32]int32{
 	1001001:  MerchantInternalError,
 	1001006:  MerchantInternalError,
 	1009999:  MerchantInternalError,
+	2001001:  ShopInternalError,
 	2001002:  ShopInternalError,
 	2001003:  ShopInternalError,
 	2009999:  ShopInternalError,
