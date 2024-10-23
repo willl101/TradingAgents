@@ -18,7 +18,7 @@ const (
 	ProductInvalidParams          = 4004001
 	MerchantIdNotExist            = 4002002
 	ShopIdNotExist                = 4003002
-	ProductIdNotExist             = 4004002
+	ProductUploadImageError       = 4004002
 	MerchantNameExist             = 4002003
 	ShopNameExist                 = 4003003
 	ProductSellingPriceGeOriginal = 4004004
@@ -50,7 +50,7 @@ var innerToName = map[int32]string{
 	ProductInvalidParams:          "ProductInvalidParams",
 	MerchantIdNotExist:            "MerchantIdNotExist",
 	ShopIdNotExist:                "ShopIdNotExist",
-	ProductIdNotExist:             "ProductIdNotExist",
+	ProductUploadImageError:       "ProductUploadImageError",
 	MerchantNameExist:             "MerchantNameExist",
 	ShopNameExist:                 "ShopNameExist",
 	ProductSellingPriceGeOriginal: "ProductSellingPriceGeOriginal",
@@ -82,6 +82,7 @@ var DownstreamToInner = map[int32]int32{
 	2001005:  ShopNameExist,
 	-8000001: ProductIdEmpty,
 	-8000228: ProductSellingPriceGeOriginal,
+	-8000101: ProductUploadImageError,
 	1000002:  MerchantPermissionError,
 	2000002:  ShopPermissionError,
 	-8000232: ProductPermissionError,
@@ -111,6 +112,7 @@ const (
 	ShopNameError              = "shop_name_error"
 	ProductNameError           = "product_name_error"
 	ProductSellingPriceInvalid = "product_selling_price_invalid"
+	ProductImageUrlInvalid     = "product_image_url_invalid"
 	PermissionError            = "permission_error"
 	VersionError               = "version_error"
 )
@@ -126,6 +128,7 @@ var OutToMsg = map[string]string{
 	ShopNameError:              "shop_name is missing or invalid",
 	ProductNameError:           "product_name is missing or invalid",
 	ProductSellingPriceInvalid: "Product selling price is higher than original price",
+	ProductImageUrlInvalid:     "Product image url is invalid",
 	PermissionError:            "Permission denied",
 	VersionError:               "Version not newer than current",
 }
@@ -146,7 +149,7 @@ var InnerToOut = map[int32]string{
 	ShopIdEmpty:                   ShopIdError,
 	ShopIdNotExist:                ShopIdError,
 	ProductIdEmpty:                ProductIdError,
-	ProductIdNotExist:             ProductIdError,
+	ProductUploadImageError:       ProductImageUrlInvalid,
 	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
 	VersionNotNewerThanCurrent:    VersionError,
 	MerchantPermissionError:       PermissionError,
@@ -172,6 +175,7 @@ var OutToHttp = map[string]int32{
 	ShopNameError:              http.StatusBadRequest,
 	ProductNameError:           http.StatusBadRequest,
 	ProductSellingPriceInvalid: http.StatusBadRequest,
+	ProductImageUrlInvalid:     http.StatusBadRequest,
 	VersionError:               http.StatusBadRequest,
 	PermissionError:            http.StatusForbidden,
 	InternalError:              http.StatusInternalServerError,
