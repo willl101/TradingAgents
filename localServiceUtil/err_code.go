@@ -19,6 +19,7 @@ const (
 	MerchantIdNotExist            = 4002002
 	ShopIdNotExist                = 4003002
 	ProductUploadImageError       = 4004002
+	ShopInvalid                   = 4004003
 	MerchantNameExist             = 4002003
 	ShopNameExist                 = 4003003
 	ProductSellingPriceGeOriginal = 4004004
@@ -51,6 +52,7 @@ var innerToName = map[int32]string{
 	MerchantIdNotExist:            "MerchantIdNotExist",
 	ShopIdNotExist:                "ShopIdNotExist",
 	ProductUploadImageError:       "ProductUploadImageError",
+	ShopInvalid:                   "ShopInvalid",
 	MerchantNameExist:             "MerchantNameExist",
 	ShopNameExist:                 "ShopNameExist",
 	ProductSellingPriceGeOriginal: "ProductSellingPriceGeOriginal",
@@ -83,6 +85,7 @@ var DownstreamToInner = map[int32]int32{
 	-8000001: ProductIdEmpty,
 	-8000228: ProductSellingPriceGeOriginal,
 	-8000101: ProductUploadImageError,
+	-8000223: ShopInvalid,
 	1000002:  MerchantPermissionError,
 	2000002:  ShopPermissionError,
 	-8000232: ProductPermissionError,
@@ -113,6 +116,7 @@ const (
 	ProductNameError           = "product_name_error"
 	ProductSellingPriceInvalid = "product_selling_price_invalid"
 	ProductImageUrlInvalid     = "product_image_url_invalid"
+	ShopErrorOrCreating        = "shop_error_or_creating"
 	PermissionError            = "permission_error"
 	VersionError               = "version_error"
 )
@@ -129,6 +133,7 @@ var OutToMsg = map[string]string{
 	ProductNameError:           "product_name is missing or invalid",
 	ProductSellingPriceInvalid: "Product selling price is higher than original price",
 	ProductImageUrlInvalid:     "Product image url is invalid",
+	ShopErrorOrCreating:        "Shop is not valid",
 	PermissionError:            "Permission denied",
 	VersionError:               "Version not newer than current",
 }
@@ -150,6 +155,7 @@ var InnerToOut = map[int32]string{
 	ShopIdNotExist:                ShopIdError,
 	ProductIdEmpty:                ProductIdError,
 	ProductUploadImageError:       ProductImageUrlInvalid,
+	ShopInvalid:                   ShopErrorOrCreating,
 	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
 	VersionNotNewerThanCurrent:    VersionError,
 	MerchantPermissionError:       PermissionError,
@@ -176,6 +182,7 @@ var OutToHttp = map[string]int32{
 	ProductNameError:           http.StatusBadRequest,
 	ProductSellingPriceInvalid: http.StatusBadRequest,
 	ProductImageUrlInvalid:     http.StatusBadRequest,
+	ShopErrorOrCreating:        http.StatusBadRequest,
 	VersionError:               http.StatusBadRequest,
 	PermissionError:            http.StatusForbidden,
 	InternalError:              http.StatusInternalServerError,
