@@ -6,6 +6,14 @@ type CommonError struct {
 	outErrCode string
 }
 
+func NewCommonError(errCode int32, errMsg string, outErrCode string) *CommonError {
+	return &CommonError{
+		errCode:    errCode,
+		errMsg:     errMsg,
+		outErrCode: outErrCode,
+	}
+}
+
 func (err CommonError) Error() string {
 	return err.errMsg
 }
