@@ -64,3 +64,10 @@ func ConvertErrorDetails2Error(errorDetails *ErrorDetails) error {
 
 	return NewCommonError(PartialFailure, string(errMsgJSON), string(outErrCodeJSON))
 }
+
+func (e *ErrorDetails) AddError(key string, commonError CommonError) {
+	if e.errorMap == nil {
+		e.errorMap = make(map[string]CommonError)
+	}
+	e.errorMap[key] = commonError
+}
