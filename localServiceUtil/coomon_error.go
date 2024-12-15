@@ -81,6 +81,6 @@ func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
 	e.errorMap[key] = *commonError
 }
 
-func HasError(errorDetails *ErrorDetails) bool {
-	return errorDetails != nil && len(errorDetails.errorMap) > 0
+func (e *ErrorDetails) HasError() bool {
+	return e != nil && len(e.errorMap) > 0
 }
