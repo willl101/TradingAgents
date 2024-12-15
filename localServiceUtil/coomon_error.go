@@ -80,3 +80,7 @@ func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
 	commonError := ThrowCommonError(innerErrCode, errMsg)
 	e.errorMap[key] = *commonError
 }
+
+func HasError(errorDetails *ErrorDetails) bool {
+	return errorDetails != nil && len(errorDetails.errorMap) > 0
+}
