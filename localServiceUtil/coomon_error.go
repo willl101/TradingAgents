@@ -35,6 +35,10 @@ func ThrowError(innerErrCode int32, errMsg string) error {
 	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
 }
 
+func ThrowCommonError(innerErrCode int32, errMsg string) *CommonError {
+	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
+}
+
 type ErrorDetails struct {
 	errorMap map[string]CommonError
 }
