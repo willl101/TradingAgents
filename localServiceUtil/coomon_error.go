@@ -60,6 +60,10 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		}
 	}
 
+	if len(errMsgMap) == 0 {
+		return nil
+	}
+
 	errMsgJSON, err := json.Marshal(errMsgMap)
 	if err != nil {
 		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
