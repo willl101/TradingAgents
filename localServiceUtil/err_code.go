@@ -13,6 +13,7 @@ const (
 	ShopIdEmpty                   = 4001006
 	ProductIdEmpty                = 4001007
 	VersionNotNewerThanCurrent    = 4001008
+	PartialFailure                = 4001009
 	MerchantInvalidParams         = 4002001
 	ShopInvalidParams             = 4003001
 	ProductInvalidParams          = 4004001
@@ -69,6 +70,7 @@ var innerToName = map[int32]string{
 	ShopInternalError:             "ShopInternalError",
 	ProductInternalError:          "ProductInternalError",
 	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
+	PartialFailure:                "PartialFailure",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -147,6 +149,7 @@ var InnerToOut = map[int32]string{
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
+	PartialFailure:                InvalidParams,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
 	ShopNameEmpty:                 ShopNameError,
