@@ -1,5 +1,10 @@
 package localServiceUtil
 
+import (
+	"encoding/json"
+	"fmt"
+)
+
 type CommonError struct {
 	errCode    int32
 	errMsg     string
@@ -28,4 +33,34 @@ func (err CommonError) ErrorCode() int32 {
 
 func ThrowError(innerErrCode int32, errMsg string) error {
 	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
+}
+
+type ErrorDetails struct {
+	errorMap map[string]CommonError
+}
+
+func ConvertErrorDetails2Error(errorDetails *ErrorDetails) error {
+	if errorDetails == nil || errorDetails.errorMap == nil {
+		return nil
+	}
+
+	errMsgMap := make(map[string]string)
+	outErrCodeMap := make(map[string]string)
+
+	for key, err := range errorDetails.errorMap {
+		errMsgMap[key] = err.Error()
+		outErrCodeMap[key] = err.OutErrCode()
+	}
+
+	errMsgJSON, err := json.Marshal(errMsgMap)
+	if err != nil {
+		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
+	}
+
+	outErrCodeJSON, err := json.Marshal(outErrCodeMap)
+	if err != nil {
+		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
+	}
+
+	return NewCommonError(PartialFailure, string(errMsgJSON), string(outErrCodeJSON))
 }
