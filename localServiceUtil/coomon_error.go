@@ -74,7 +74,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
 	}
 
-	return NewCommonError(PartialFailure, string(errMsgJSON), string(outErrCodeJSON))
+	return NewCommonError(PartialSuccess, string(errMsgJSON), string(outErrCodeJSON))
 }
 
 func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {

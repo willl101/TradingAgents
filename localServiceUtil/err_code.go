@@ -5,7 +5,8 @@ import "net/http"
 // inner error codes
 const (
 	Success                       = 0
-	Unknown                       = 4000000
+	PartialSuccess                = 4001009
+	Unknown                       = 5000000
 	OpInvalidParams               = 4001001
 	MerchantNameEmpty             = 4001002
 	ShopNameEmpty                 = 4001003
@@ -14,7 +15,6 @@ const (
 	ShopIdEmpty                   = 4001006
 	ProductIdEmpty                = 4001007
 	VersionNotNewerThanCurrent    = 4001008
-	PartialFailure                = 4001009
 	MerchantInvalidParams         = 4002001
 	ShopInvalidParams             = 4003001
 	ProductInvalidParams          = 4004001
@@ -70,7 +70,7 @@ var innerToName = map[int32]string{
 	ShopInternalError:             "ShopInternalError",
 	ProductInternalError:          "ProductInternalError",
 	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
-	PartialFailure:                "PartialFailure",
+	PartialSuccess:                "PartialSuccess",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -147,12 +147,12 @@ var OutToMsg = map[string]string{
 
 var InnerToOut = map[int32]string{
 	Success:                       Ok,
+	PartialSuccess:                Ok,
 	OpInvalidParams:               InvalidParams,
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
-	PartialFailure:                InvalidParams,
-	Unknown:                       InvalidParams,
+	Unknown:                       InternalError,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
 	ShopNameEmpty:                 ShopNameError,
