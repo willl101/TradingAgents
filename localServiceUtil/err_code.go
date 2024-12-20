@@ -5,6 +5,8 @@ import "net/http"
 // inner error codes
 const (
 	Success                       = 0
+	PartialSuccess                = 4001009
+	Unknown                       = 4000000
 	OpInvalidParams               = 4001001
 	MerchantNameEmpty             = 4001002
 	ShopNameEmpty                 = 4001003
@@ -13,7 +15,6 @@ const (
 	ShopIdEmpty                   = 4001006
 	ProductIdEmpty                = 4001007
 	VersionNotNewerThanCurrent    = 4001008
-	PartialFailure                = 4001009
 	MerchantInvalidParams         = 4002001
 	ShopInvalidParams             = 4003001
 	ProductInvalidParams          = 4004001
@@ -27,7 +28,6 @@ const (
 	MerchantPermissionError       = 4032001
 	ShopPermissionError           = 4033001
 	ProductPermissionError        = 4034001
-	Unknown                       = 5000000
 	OpInternalError               = 5001001
 	OpRawDataError                = 5001002
 	RpcNoBaseRsp                  = 5001003
@@ -70,7 +70,7 @@ var innerToName = map[int32]string{
 	ShopInternalError:             "ShopInternalError",
 	ProductInternalError:          "ProductInternalError",
 	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
-	PartialFailure:                "PartialFailure",
+	PartialSuccess:                "PartialSuccess",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -84,6 +84,7 @@ var DownstreamToInner = map[int32]int32{
 	4000001:  ProductInvalidParams,
 	-9990100: ProductInvalidParams,
 	-9990202: ProductInvalidParams,
+	-8000201: ProductInvalidParams,
 	1001004:  MerchantNameExist,
 	2001005:  ShopNameExist,
 	-8000001: ProductIdEmpty,
@@ -146,11 +147,12 @@ var OutToMsg = map[string]string{
 
 var InnerToOut = map[int32]string{
 	Success:                       Ok,
+	PartialSuccess:                Ok,
 	OpInvalidParams:               InvalidParams,
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
-	PartialFailure:                InvalidParams,
+	Unknown:                       InvalidParams,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
 	ShopNameEmpty:                 ShopNameError,
@@ -168,7 +170,6 @@ var InnerToOut = map[int32]string{
 	MerchantPermissionError:       PermissionError,
 	ShopPermissionError:           PermissionError,
 	ProductPermissionError:        PermissionError,
-	Unknown:                       InternalError,
 	OpInternalError:               InternalError,
 	OpRawDataError:                InternalError,
 	RpcNoRsp:                      InternalError,
