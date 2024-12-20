@@ -6,7 +6,7 @@ import "net/http"
 const (
 	Success                       = 0
 	PartialSuccess                = 4001009
-	Unknown                       = 5000000
+	Unknown                       = 4000000
 	OpInvalidParams               = 4001001
 	MerchantNameEmpty             = 4001002
 	ShopNameEmpty                 = 4001003
@@ -152,7 +152,7 @@ var InnerToOut = map[int32]string{
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
-	Unknown:                       InternalError,
+	Unknown:                       InvalidParams,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
 	ShopNameEmpty:                 ShopNameError,
