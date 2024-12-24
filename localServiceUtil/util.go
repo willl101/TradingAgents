@@ -32,6 +32,12 @@ func NewOpDefaultError() *platform.ErrorStruct {
 	}
 }
 
+func NewErrorDetails() *ErrorDetails {
+	return &ErrorDetails{
+		errorMap: make(map[string]CommonError),
+	}
+}
+
 type ErrorCodeDetails struct {
 	DownstreamCode int32
 	InnerCode      int32
