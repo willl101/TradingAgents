@@ -85,6 +85,8 @@ var DownstreamToInner = map[int32]int32{
 	-9990100: ProductInvalidParams,
 	-9990202: ProductInvalidParams,
 	-8000201: ProductInvalidParams,
+	-8000238: ProductInvalidParams,
+	-8000240: ProductInvalidParams,
 	1001004:  MerchantNameExist,
 	2001005:  ShopNameExist,
 	-8000001: ProductIdEmpty,
