@@ -54,7 +54,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
 			for key, err := range errorDetails.errorMap {
-				errMsgMap[key] = err.Error()
+				errMsgMap[key] = fmt.Sprintf("%d: %s", err.ErrorCode(), err.Error())
 				outErrCodeMap[key] = err.OutErrCode()
 			}
 		}
