@@ -49,13 +49,11 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	}
 
 	errMsgMap := make(map[string]string)
-	outErrCodeMap := make(map[string]string)
 
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
 			for key, err := range errorDetails.errorMap {
 				errMsgMap[key] = fmt.Sprintf("%d: %s", err.ErrorCode(), err.Error())
-				outErrCodeMap[key] = err.OutErrCode()
 			}
 		}
 	}
@@ -69,12 +67,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
 	}
 
-	outErrCodeJSON, err := json.Marshal(outErrCodeMap)
-	if err != nil {
-		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
-	}
-
-	return NewCommonError(PartialSuccess, string(errMsgJSON), string(outErrCodeJSON))
+	return NewCommonError(PartialSuccess, string(errMsgJSON), Ok)
 }
 
 func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
