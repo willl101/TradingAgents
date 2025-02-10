@@ -1,7 +1,7 @@
 package localServiceUtil
 
 import (
-	"encoding/json"
+	"code.byted.org/gopkg/jsonx"
 )
 
 type CommonError struct {
@@ -68,12 +68,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return nil
 	}
 
-	combinedMessage, err := json.MarshalIndent(errMap, "", "  ")
-	if err != nil {
-		return ThrowCommonError(OpInternalError, "Failed to marshal error details to JSON")
-	}
-
-	return NewCommonError(OpPartialFailure, string(combinedMessage), PartialFailure)
+	return NewCommonError(OpPartialFailure, jsonx.ToString(errMap), PartialFailure)
 }
 
 func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
