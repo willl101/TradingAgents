@@ -42,22 +42,24 @@ type ErrorDetails struct {
 	errorMap map[string]CommonError
 }
 
+type OutError struct {
+	ErrCode string
+	ErrMsg  string
+}
+
 func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	if len(errorDetailsList) == 0 {
 		return nil
 	}
 
-	errMap := make(map[string]CommonError)
+	errMap := make(map[string]OutError)
 
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
 			for key, errDetail := range errorDetails.errorMap {
-				outCode := ConvertInnerToOut(errDetail.errCode)
-				outMessage := GenOutMsg(outCode, errDetail.errMsg)
-				errMap[key] = CommonError{
-					outErrCode: outCode,
-					errMsg:     outMessage,
-				}
+				outCode := ConvertInnerToOut(errDetail.ErrorCode())
+				outMessage := GenOutMsg(outCode, errDetail.Error())
+				errMap[key] = OutError{ErrCode: outCode, ErrMsg: outMessage}
 			}
 		}
 	}
@@ -66,7 +68,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return nil
 	}
 
-	combinedMessage, err := json.Marshal(errMap)
+	combinedMessage, err := json.MarshalIndent(errMap, "", "  ")
 	if err != nil {
 		return ThrowCommonError(OpInternalError, "Failed to marshal error details to JSON")
 	}
