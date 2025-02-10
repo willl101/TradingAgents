@@ -52,7 +52,12 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
 			for key, errDetail := range errorDetails.errorMap {
-				errMap[key] = errDetail
+				outCode := ConvertInnerToOut(errDetail.errCode)
+				outMessage := GenOutMsg(outCode, errDetail.errMsg)
+				errMap[key] = CommonError{
+					outErrCode: outCode,
+					errMsg:     outMessage,
+				}
 			}
 		}
 	}
@@ -61,7 +66,6 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return nil
 	}
 
-	// 使用 json.Marshal 将错误信息合并成一个 JSON 对象格式的字符串
 	combinedMessage, err := json.Marshal(errMap)
 	if err != nil {
 		return ThrowCommonError(OpInternalError, "Failed to marshal error details to JSON")
