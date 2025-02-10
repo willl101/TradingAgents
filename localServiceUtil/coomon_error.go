@@ -2,7 +2,6 @@ package localServiceUtil
 
 import (
 	"encoding/json"
-	"fmt"
 )
 
 type CommonError struct {
@@ -48,26 +47,27 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 		return nil
 	}
 
-	errMsgMap := make(map[string]string)
+	errMap := make(map[string]CommonError)
 
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
-			for key, err := range errorDetails.errorMap {
-				errMsgMap[key] = fmt.Sprintf("%d: %s", err.ErrorCode(), err.Error())
+			for key, errDetail := range errorDetails.errorMap {
+				errMap[key] = errDetail
 			}
 		}
 	}
 
-	if len(errMsgMap) == 0 {
+	if len(errMap) == 0 {
 		return nil
 	}
 
-	errMsgJSON, err := json.Marshal(errMsgMap)
+	// 使用 json.Marshal 将错误信息合并成一个 JSON 对象格式的字符串
+	combinedMessage, err := json.Marshal(errMap)
 	if err != nil {
-		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
+		return ThrowCommonError(OpInternalError, "Failed to marshal error details to JSON")
 	}
 
-	return NewCommonError(Success, string(errMsgJSON), Ok)
+	return NewCommonError(OpPartialFailure, string(combinedMessage), PartialFailure)
 }
 
 func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
