@@ -1,8 +1,7 @@
 package localServiceUtil
 
 import (
-	"encoding/json"
-	"fmt"
+	"code.byted.org/gopkg/jsonx"
 )
 
 type CommonError struct {
@@ -43,31 +42,33 @@ type ErrorDetails struct {
 	errorMap map[string]CommonError
 }
 
+type OutError struct {
+	ErrCode string
+	ErrMsg  string
+}
+
 func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	if len(errorDetailsList) == 0 {
 		return nil
 	}
 
-	errMsgMap := make(map[string]string)
+	errMap := make(map[string]OutError)
 
 	for _, errorDetails := range errorDetailsList {
 		if errorDetails != nil && errorDetails.errorMap != nil {
-			for key, err := range errorDetails.errorMap {
-				errMsgMap[key] = fmt.Sprintf("%d: %s", err.ErrorCode(), err.Error())
+			for key, errDetail := range errorDetails.errorMap {
+				outCode := ConvertInnerToOut(errDetail.ErrorCode())
+				outMessage := GenOutMsg(outCode, errDetail.Error())
+				errMap[key] = OutError{ErrCode: outCode, ErrMsg: outMessage}
 			}
 		}
 	}
 
-	if len(errMsgMap) == 0 {
+	if len(errMap) == 0 {
 		return nil
 	}
 
-	errMsgJSON, err := json.Marshal(errMsgMap)
-	if err != nil {
-		return NewCommonError(OpInternalError, fmt.Sprintf(`{"error":"Failed to marshal errMsg: %s"}`, err.Error()), "internal_error")
-	}
-
-	return NewCommonError(Success, string(errMsgJSON), Ok)
+	return NewCommonError(OpPartialFailure, jsonx.ToString(errMap), PartialFailure)
 }
 
 func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
