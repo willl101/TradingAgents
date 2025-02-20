@@ -34,7 +34,7 @@ const (
 	RpcNoRsp                      = 5001004
 	RpcFail                       = 5001005
 	MerchantInternalError         = 5002001
-	ShopInternalError             = 5003001
+	ShopInternalError             = 5033001
 	ProductInternalError          = 5004001
 )
 
@@ -120,7 +120,6 @@ const (
 	Ok                         = "ok"
 	PartialFailure             = "partial_failure"
 	InvalidParams              = "invalid_params"
-	InternalError              = "internal_error"
 	MerchantIdError            = "merchant_id_error"
 	ProductIdError             = "product_id_error"
 	ShopIdError                = "shop_id_error"
@@ -132,6 +131,8 @@ const (
 	ShopErrorOrCreating        = "shop_error_or_creating"
 	PermissionError            = "permission_error"
 	VersionError               = "version_error"
+	InternalError              = "internal_error"
+	ServiceUnavailable         = "service_unavailable"
 )
 
 var OutToMsg = map[string]string{
@@ -182,7 +183,7 @@ var InnerToOut = map[int32]string{
 	RpcNoBaseRsp:                  InternalError,
 	RpcFail:                       InternalError,
 	MerchantInternalError:         InternalError,
-	ShopInternalError:             InternalError,
+	ShopInternalError:             ServiceUnavailable,
 	ProductInternalError:          InternalError,
 }
 
@@ -201,5 +202,6 @@ var OutToHttp = map[string]int32{
 	ShopErrorOrCreating:        http.StatusBadRequest,
 	VersionError:               http.StatusBadRequest,
 	PermissionError:            http.StatusForbidden,
+	ServiceUnavailable:         http.StatusServiceUnavailable,
 	InternalError:              http.StatusInternalServerError,
 }
