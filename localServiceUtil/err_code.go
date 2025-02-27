@@ -150,6 +150,7 @@ var OutToMsg = map[string]string{
 	ShopErrorOrCreating:        "Shop is not valid",
 	PermissionError:            "Permission denied",
 	VersionError:               "Version not newer than current",
+	ServiceUnavailable:         "This request cannot be processed at this time. Please try again later",
 }
 
 var InnerToOut = map[int32]string{
