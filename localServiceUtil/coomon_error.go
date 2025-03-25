@@ -30,12 +30,44 @@ func (err CommonError) ErrorCode() int32 {
 	return err.errCode
 }
 
-func ThrowError(innerErrCode int32, errMsg string) error {
-	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
+// ThrowError 创建error，支持int32或string类型的错误码
+func ThrowError(code interface{}, errMsg string) error {
+	var innerCode int32
+
+	switch c := code.(type) {
+	case int32:
+		innerCode = c
+	case string:
+		innerCode = GetInnerCodeFromString(c)
+	default:
+		innerCode = Unknown
+	}
+
+	return &CommonError{
+		errCode:    innerCode,
+		errMsg:     errMsg,
+		outErrCode: ConvertInnerToOut(innerCode),
+	}
 }
 
-func ThrowCommonError(innerErrCode int32, errMsg string) *CommonError {
-	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
+// ThrowCommonError 创建CommonError，支持int32或string类型的错误码
+func ThrowCommonError(code interface{}, errMsg string) *CommonError {
+	var innerCode int32
+
+	switch c := code.(type) {
+	case int32:
+		innerCode = c
+	case string:
+		innerCode = GetInnerCodeFromString(c)
+	default:
+		innerCode = Unknown
+	}
+
+	return &CommonError{
+		errCode:    innerCode,
+		errMsg:     errMsg,
+		outErrCode: ConvertInnerToOut(innerCode),
+	}
 }
 
 type ErrorDetails struct {
@@ -71,11 +103,12 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 	return NewCommonError(OpPartialFailure, jsonx.ToString(errMap), PartialFailure)
 }
 
-func (e *ErrorDetails) AddError(key string, innerErrCode int32, errMsg string) {
+// AddError 添加错误到ErrorDetails，支持int32或string类型的错误码
+func (e *ErrorDetails) AddError(key string, code interface{}, errMsg string) {
 	if e.errorMap == nil {
 		e.errorMap = make(map[string]CommonError)
 	}
-	commonError := ThrowCommonError(innerErrCode, errMsg)
+	commonError := ThrowCommonError(code, errMsg)
 	e.errorMap[key] = *commonError
 }
 

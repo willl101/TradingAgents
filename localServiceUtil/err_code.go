@@ -36,6 +36,18 @@ const (
 	MerchantInternalError         = 5002001
 	ShopInternalError             = 5033001
 	ProductInternalError          = 5004001
+
+	// External pull error codes
+	ExtPullInvalidParams  = 4006001
+	ExtPullBusinessError  = 4006002
+	ExtPullAuthError      = 4016001
+	ExtPullForbidden      = 4036001
+	ExtPullNotFound       = 4046001
+	ExtPullRateLimit      = 4296001
+	ExtPullServerError    = 5006001
+	ExtPullDataParseError = 5026001
+	ExtPullUnavailable    = 5036001
+	ExtPullTimeout        = 5046001
 )
 
 var innerToName = map[int32]string{
@@ -71,6 +83,18 @@ var innerToName = map[int32]string{
 	ProductInternalError:          "ProductInternalError",
 	VersionNotNewerThanCurrent:    "VersionNotNewerThanCurrent",
 	OpPartialFailure:              "OpPartialFailure",
+
+	// External pull error names
+	ExtPullInvalidParams:  "ExtPullInvalidParams",
+	ExtPullBusinessError:  "ExtPullBusinessError",
+	ExtPullAuthError:      "ExtPullAuthError",
+	ExtPullForbidden:      "ExtPullForbidden",
+	ExtPullNotFound:       "ExtPullNotFound",
+	ExtPullRateLimit:      "ExtPullRateLimit",
+	ExtPullServerError:    "ExtPullServerError",
+	ExtPullDataParseError: "ExtPullDataParseError",
+	ExtPullUnavailable:    "ExtPullUnavailable",
+	ExtPullTimeout:        "ExtPullTimeout",
 }
 
 var DownstreamToInner = map[int32]int32{
@@ -133,6 +157,18 @@ const (
 	VersionError               = "version_error"
 	InternalError              = "internal_error"
 	ServiceUnavailable         = "service_unavailable"
+
+	// External pull error output codes
+	ExtPullInvalidParamsOut  = "ext_pull_invalid_params"
+	ExtPullBusinessErrorOut  = "ext_pull_business_error"
+	ExtPullAuthErrorOut      = "ext_pull_auth_error"
+	ExtPullForbiddenOut      = "ext_pull_forbidden"
+	ExtPullNotFoundOut       = "ext_pull_not_found"
+	ExtPullRateLimitOut      = "ext_pull_rate_limit"
+	ExtPullServerErrorOut    = "ext_pull_server_error"
+	ExtPullDataParseErrorOut = "ext_pull_data_parse_error"
+	ExtPullUnavailableOut    = "ext_pull_unavailable"
+	ExtPullTimeoutOut        = "ext_pull_timeout"
 )
 
 var OutToMsg = map[string]string{
@@ -151,6 +187,18 @@ var OutToMsg = map[string]string{
 	PermissionError:            "Permission denied",
 	VersionError:               "Version not newer than current",
 	ServiceUnavailable:         "This request cannot be processed at this time. Please try again later",
+
+	// External pull error messages
+	ExtPullInvalidParamsOut:  "Missing required field or invalid parameters",
+	ExtPullBusinessErrorOut:  "Price/availability changed during booking",
+	ExtPullAuthErrorOut:      "Invalid API credentials",
+	ExtPullForbiddenOut:      "API access forbidden",
+	ExtPullNotFoundOut:       "Hotel data not found",
+	ExtPullRateLimitOut:      "Exceeded API call quota",
+	ExtPullServerErrorOut:    "Internal server error",
+	ExtPullDataParseErrorOut: "Invalid data structure",
+	ExtPullUnavailableOut:    "Service temporarily unavailable",
+	ExtPullTimeoutOut:        "No response within timeout period",
 }
 
 var InnerToOut = map[int32]string{
@@ -186,6 +234,18 @@ var InnerToOut = map[int32]string{
 	MerchantInternalError:         InternalError,
 	ShopInternalError:             ServiceUnavailable,
 	ProductInternalError:          InternalError,
+
+	// External pull error mappings
+	ExtPullInvalidParams:  ExtPullInvalidParamsOut,
+	ExtPullBusinessError:  ExtPullBusinessErrorOut,
+	ExtPullAuthError:      ExtPullAuthErrorOut,
+	ExtPullForbidden:      ExtPullForbiddenOut,
+	ExtPullNotFound:       ExtPullNotFoundOut,
+	ExtPullRateLimit:      ExtPullRateLimitOut,
+	ExtPullServerError:    ExtPullServerErrorOut,
+	ExtPullDataParseError: ExtPullDataParseErrorOut,
+	ExtPullUnavailable:    ExtPullUnavailableOut,
+	ExtPullTimeout:        ExtPullTimeoutOut,
 }
 
 var OutToHttp = map[string]int32{
@@ -205,4 +265,16 @@ var OutToHttp = map[string]int32{
 	PermissionError:            http.StatusForbidden,
 	ServiceUnavailable:         http.StatusServiceUnavailable,
 	InternalError:              http.StatusInternalServerError,
+
+	// External pull HTTP status mappings
+	ExtPullInvalidParamsOut:  http.StatusBadRequest,          // 400
+	ExtPullBusinessErrorOut:  http.StatusBadRequest,          // 400
+	ExtPullAuthErrorOut:      http.StatusUnauthorized,        // 401
+	ExtPullForbiddenOut:      http.StatusForbidden,           // 403
+	ExtPullNotFoundOut:       http.StatusNotFound,            // 404
+	ExtPullRateLimitOut:      http.StatusTooManyRequests,     // 429
+	ExtPullServerErrorOut:    http.StatusInternalServerError, // 500
+	ExtPullDataParseErrorOut: http.StatusBadGateway,          // 502
+	ExtPullUnavailableOut:    http.StatusServiceUnavailable,  // 503
+	ExtPullTimeoutOut:        http.StatusGatewayTimeout,      // 504
 }

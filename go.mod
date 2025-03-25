@@ -6,8 +6,8 @@ replace github.com/apache/thrift => github.com/apache/thrift v0.13.0
 
 require (
 	code.byted.org/gopkg/lang v0.21.8
-	code.byted.org/overpass/common v0.0.0-20230608113610-5b75c582b89e
-	code.byted.org/overpass/ttop_local_platform v0.0.0-20240809031727-8587ead5475c
+	code.byted.org/overpass/common v0.0.0-20240815141408-18f972b75038
+	code.byted.org/overpass/ttop_local_platform v0.0.0-20250318221819-751e4469f25f
 )
 
 require (
@@ -18,7 +18,7 @@ require (
 	code.byted.org/gopkg/apm_vendor_interface v0.0.2 // indirect
 	code.byted.org/gopkg/consul v1.2.4 // indirect
 	code.byted.org/gopkg/ctxvalues v0.4.0 // indirect
-	code.byted.org/gopkg/env v1.6.5 // indirect
+	code.byted.org/gopkg/env v1.6.18 // indirect
 	code.byted.org/gopkg/etcd_util v0.0.0-20181016075009-149305e55690 // indirect
 	code.byted.org/gopkg/etcdproxy v0.1.1 // indirect
 	code.byted.org/gopkg/logs v1.2.23 // indirect
@@ -59,7 +59,7 @@ require (
 
 require (
 	code.byted.org/gopkg/jsonx v0.4.6
-	code.byted.org/kite/kitex v1.15.3 // indirect
+	code.byted.org/kite/kitex v1.15.4 // indirect
 	github.com/apache/thrift v0.13.0 // indirect
 	github.com/bytedance/gopkg v0.0.0-20240202110943-5e26950c5e57 // indirect
 	github.com/bytedance/sonic v1.11.2 // indirect
