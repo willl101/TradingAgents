@@ -36,7 +36,7 @@ func CheckRpcResponse(rsp interface{}, err error) error {
 	return err
 }
 
-func CheckExternalResponse(rsp interface{}, extError *platform.ErrorStruct) error {
+func CheckExternalResponse(extError *platform.ErrorStruct) error {
 	if extError != nil {
 		// 如果Code为nil或为空字符串或为"0"，且HttpStatusCode为nil或200，视为成功
 		if (extError.Code == nil || *extError.Code == "" || *extError.Code == "0") &&
