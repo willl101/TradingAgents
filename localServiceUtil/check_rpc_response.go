@@ -36,7 +36,7 @@ func CheckRpcResponse(rsp interface{}, err error) error {
 	return err
 }
 
-func CheckExternalResponse(extError *platform.ErrorStruct) *CommonError {
+func CheckExternalResponse(extError *platform.ErrorStruct) error {
 	if extError != nil {
 		// 如果Code为nil或为空字符串或为"0"，且HttpStatusCode为nil或200，视为成功
 		if (extError.Code == nil || *extError.Code == "" || *extError.Code == "0") &&
@@ -52,7 +52,7 @@ func CheckExternalResponse(extError *platform.ErrorStruct) *CommonError {
 	return nil
 }
 
-func HandleExternalError(extError *platform.ErrorStruct) *CommonError {
+func HandleExternalError(extError *platform.ErrorStruct) error {
 	// 尝试将extError转换成CommonError
 	var innerCode int32 = Unknown // 默认为Unknown错误
 
