@@ -115,6 +115,8 @@ func GetErrSource(innerCode int32) string {
 		return "Shop"
 	case '4':
 		return "Product"
+	case '5':
+		return "Gen"
 	default:
 		return "Unknown"
 	}

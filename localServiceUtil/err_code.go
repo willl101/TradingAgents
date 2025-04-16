@@ -35,6 +35,7 @@ const (
 	RpcFail                       = 5001005
 	MerchantInternalError         = 5002001
 	ShopInternalError             = 5033001
+	CategoryConfError             = 5035002
 	ProductInternalError          = 5004001
 
 	// External pull error codes
@@ -135,6 +136,7 @@ var DownstreamToInner = map[int32]int32{
 	2001002:  ShopInternalError,
 	2001003:  ShopInternalError,
 	2009999:  ShopInternalError,
+	1002006:  CategoryConfError,
 	-99999:   ProductInternalError,
 	4009999:  ProductInternalError,
 }
@@ -233,6 +235,7 @@ var InnerToOut = map[int32]string{
 	RpcFail:                       InternalError,
 	MerchantInternalError:         InternalError,
 	ShopInternalError:             ServiceUnavailable,
+	CategoryConfError:             ServiceUnavailable,
 	ProductInternalError:          InternalError,
 
 	// External pull error mappings
