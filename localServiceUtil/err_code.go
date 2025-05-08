@@ -17,11 +17,12 @@ const (
 	VersionNotNewerThanCurrent    = 4001008
 	MerchantInvalidParams         = 4002001
 	ShopInvalidParams             = 4003001
+	ShopInvalidOperableCountries  = 4003002
 	ProductInvalidParams          = 4004001
 	MerchantIdNotExist            = 4002002
 	ShopIdNotExist                = 4003002
 	ProductUploadImageError       = 4004002
-	ShopInvalid                   = 4004003
+	ProductShopInvalid            = 4004003
 	MerchantNameExist             = 4002003
 	ShopNameExist                 = 4003003
 	ProductSellingPriceGeOriginal = 4004004
@@ -66,7 +67,7 @@ var innerToName = map[int32]string{
 	MerchantIdNotExist:            "MerchantIdNotExist",
 	ShopIdNotExist:                "ShopIdNotExist",
 	ProductUploadImageError:       "ProductUploadImageError",
-	ShopInvalid:                   "ShopInvalid",
+	ProductShopInvalid:            "ProductShopInvalid",
 	MerchantNameExist:             "MerchantNameExist",
 	ShopNameExist:                 "ShopNameExist",
 	ProductSellingPriceGeOriginal: "ProductSellingPriceGeOriginal",
@@ -102,6 +103,9 @@ var DownstreamToInner = map[int32]int32{
 	1000001:  MerchantInvalidParams,
 	2000001:  ShopInvalidParams,
 	2001007:  ShopInvalidParams,
+	2001001:  ShopInvalidParams,
+	2001002:  ShopInvalidParams,
+	2001003:  ShopInvalidParams,
 	-8000233: Success,
 	-9990000: ProductInvalidParams,
 	4000002:  ProductInvalidParams,
@@ -120,10 +124,9 @@ var DownstreamToInner = map[int32]int32{
 	-8000001: ProductIdEmpty,
 	-8000228: ProductSellingPriceGeOriginal,
 	-8000101: ProductUploadImageError,
-	-8000223: ShopInvalid,
+	-8000223: ProductShopInvalid,
 	1000002:  MerchantPermissionError,
 	2000002:  ShopPermissionError,
-	5:        ProductPermissionError,
 	-9995801: ProductPermissionError,
 	-8000232: ProductPermissionError,
 	4000007:  ProductPermissionError,
@@ -132,9 +135,6 @@ var DownstreamToInner = map[int32]int32{
 	1001001:  MerchantInternalError,
 	1001006:  MerchantInternalError,
 	1009999:  MerchantInternalError,
-	2001001:  ShopInternalError,
-	2001002:  ShopInternalError,
-	2001003:  ShopInternalError,
 	2009999:  ShopInternalError,
 	1002006:  CategoryConfError,
 	-99999:   ProductInternalError,
@@ -158,8 +158,6 @@ const (
 	PermissionError            = "permission_error"
 	VersionError               = "version_error"
 	InternalError              = "internal_error"
-	ServiceUnavailable         = "service_unavailable"
-
 	// External pull error output codes
 	ExtPullInvalidParamsOut  = "ext_pull_invalid_params"
 	ExtPullBusinessErrorOut  = "ext_pull_business_error"
@@ -188,7 +186,6 @@ var OutToMsg = map[string]string{
 	ShopErrorOrCreating:        "Shop is not valid",
 	PermissionError:            "Permission denied",
 	VersionError:               "Version not newer than current",
-	ServiceUnavailable:         "This request cannot be processed at this time. Please try again later",
 
 	// External pull error messages
 	ExtPullInvalidParamsOut:  "Missing required field or invalid parameters",
@@ -222,7 +219,7 @@ var InnerToOut = map[int32]string{
 	ShopIdNotExist:                ShopIdError,
 	ProductIdEmpty:                ProductIdError,
 	ProductUploadImageError:       ProductImageUrlInvalid,
-	ShopInvalid:                   ShopErrorOrCreating,
+	ProductShopInvalid:            ShopErrorOrCreating,
 	ProductSellingPriceGeOriginal: ProductSellingPriceInvalid,
 	VersionNotNewerThanCurrent:    VersionError,
 	MerchantPermissionError:       PermissionError,
@@ -234,8 +231,8 @@ var InnerToOut = map[int32]string{
 	RpcNoBaseRsp:                  InternalError,
 	RpcFail:                       InternalError,
 	MerchantInternalError:         InternalError,
-	ShopInternalError:             ServiceUnavailable,
-	CategoryConfError:             ServiceUnavailable,
+	ShopInternalError:             InternalError,
+	CategoryConfError:             InternalError,
 	ProductInternalError:          InternalError,
 
 	// External pull error mappings
@@ -266,7 +263,6 @@ var OutToHttp = map[string]int32{
 	ShopErrorOrCreating:        http.StatusBadRequest,
 	VersionError:               http.StatusBadRequest,
 	PermissionError:            http.StatusForbidden,
-	ServiceUnavailable:         http.StatusServiceUnavailable,
 	InternalError:              http.StatusInternalServerError,
 
 	// External pull HTTP status mappings
