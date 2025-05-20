@@ -6,7 +6,7 @@ import "net/http"
 const (
 	Success                       = 0
 	OpPartialFailure              = 4001009
-	Unknown                       = 4000000
+	Unknown                       = 5000000
 	OpInvalidParams               = 4001001
 	MerchantNameEmpty             = 4001002
 	ShopNameEmpty                 = 4001003
@@ -35,8 +35,8 @@ const (
 	RpcNoRsp                      = 5001004
 	RpcFail                       = 5001005
 	MerchantInternalError         = 5002001
-	ShopInternalError             = 5033001
-	CategoryConfError             = 5035002
+	ShopInternalError             = 5003001
+	CategoryConfError             = 5005002
 	ProductInternalError          = 5004001
 
 	// External pull error codes
@@ -102,10 +102,12 @@ var innerToName = map[int32]string{
 var DownstreamToInner = map[int32]int32{
 	1000001:  MerchantInvalidParams,
 	2000001:  ShopInvalidParams,
+	2002001:  ShopInvalidParams,
 	2001007:  ShopInvalidParams,
 	2001001:  ShopInvalidParams,
 	2001002:  ShopInvalidParams,
 	2001003:  ShopInvalidParams,
+	2002003:  ShopInvalidOperableCountries,
 	-8000233: Success,
 	-9990000: ProductInvalidParams,
 	4000002:  ProductInvalidParams,
@@ -132,7 +134,7 @@ var DownstreamToInner = map[int32]int32{
 	4000007:  ProductPermissionError,
 	-8000224: ProductPermissionError,
 	4000004:  ProductPermissionError,
-	1001001:  MerchantInternalError,
+	1001001:  MerchantInvalidParams,
 	1001006:  MerchantInternalError,
 	1009999:  MerchantInternalError,
 	2009999:  ShopInternalError,
