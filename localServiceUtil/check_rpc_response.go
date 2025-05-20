@@ -31,7 +31,7 @@ func CheckRpcResponse(rsp interface{}, err error) error {
 			return err
 		}
 
-		return &CommonError{errCode: errCode, errMsg: errMsg}
+		return &CommonError{ErrCode: errCode, ErrMsg: errMsg}
 	}
 	return err
 }
@@ -63,8 +63,8 @@ func HandleExternalError(extError *platform.ErrorStruct) error {
 	}
 
 	return &CommonError{
-		errCode:    innerCode,
-		errMsg:     *extError.Message,
-		outErrCode: *extError.Code,
+		ErrCode:    innerCode,
+		ErrMsg:     *extError.Message,
+		OutErrCode: *extError.Code,
 	}
 }

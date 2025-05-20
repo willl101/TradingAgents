@@ -149,7 +149,7 @@ func GenErrorStruct(outCode string, message string) *platform.ErrorStruct {
 func GenOutMsg(outCode string, message string) string {
 	outMsg := message
 	httpCode := OutToHttp[outCode]
-	if httpCode == http.StatusInternalServerError || httpCode == http.StatusServiceUnavailable || len(message) == 0 {
+	if httpCode == http.StatusInternalServerError || len(message) == 0 {
 		outMsg = GetOutMsg(outCode)
 	}
 	return outMsg

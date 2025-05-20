@@ -209,7 +209,7 @@ var InnerToOut = map[int32]string{
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
-	Unknown:                       InvalidParams,
+	Unknown:                       InternalError,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
 	ShopNameEmpty:                 ShopNameError,
@@ -276,6 +276,6 @@ var OutToHttp = map[string]int32{
 	ExtPullRateLimitOut:      http.StatusTooManyRequests,     // 429
 	ExtPullServerErrorOut:    http.StatusInternalServerError, // 500
 	ExtPullDataParseErrorOut: http.StatusBadGateway,          // 502
-	ExtPullUnavailableOut:    http.StatusServiceUnavailable,  // 503
+	ExtPullUnavailableOut:    http.StatusInternalServerError, // 503
 	ExtPullTimeoutOut:        http.StatusGatewayTimeout,      // 504
 }
