@@ -1,11 +1,13 @@
 package localServiceUtil
 
 import (
+	"fmt"
+	"net/http"
+	"strconv"
+
 	"code.byted.org/gopkg/lang/conv"
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/base"
 	"code.byted.org/overpass/ttop_local_platform/kitex_gen/ttop/local/platform"
-	"fmt"
-	"net/http"
 )
 
 func NewOpError(errorCode string, errorMessage string, httpStatusCode int32) *platform.ErrorStruct {
@@ -145,7 +147,7 @@ func GenErrorStruct(outCode string, message string) *platform.ErrorStruct {
 func GenOutMsg(outCode string, message string) string {
 	outMsg := message
 	httpCode := OutToHttp[outCode]
-	if httpCode == http.StatusInternalServerError || httpCode == http.StatusServiceUnavailable || len(message) == 0 {
+	if httpCode == http.StatusInternalServerError || len(message) == 0 {
 		outMsg = GetOutMsg(outCode)
 	}
 	return outMsg
@@ -156,4 +158,28 @@ func GenBaseResp(innerCode int32, message string) *base.BaseResp {
 		StatusCode:    innerCode,
 		StatusMessage: message,
 	}
+}
+
+// GetInnerCodeFromString 将字符串类型的错误码转换为int32类型的内部错误码
+func GetInnerCodeFromString(codeStr string) int32 {
+	// 尝试将字符串转换为int32
+	code, err := strconv.ParseInt(codeStr, 10, 32)
+	if err != nil {
+		return Unknown
+	}
+
+	// 返回转换后的错误码
+	return int32(code)
+}
+
+// GetOutCodeFromString 将字符串类型的错误码转换为输出错误码
+func GetOutCodeFromString(codeStr string) string {
+	innerCode := GetInnerCodeFromString(codeStr)
+	return ConvertInnerToOut(innerCode)
+}
+
+// GetHttpCodeFromString 将字符串类型的错误码转换为HTTP状态码
+func GetHttpCodeFromString(codeStr string) int32 {
+	innerCode := GetInnerCodeFromString(codeStr)
+	return ConvertInnerToHttpCode(innerCode)
 }
