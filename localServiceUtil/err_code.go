@@ -36,7 +36,7 @@ const (
 	RpcFail                       = 5001005
 	MerchantInternalError         = 5002001
 	ShopInternalError             = 5003001
-	CategoryConfError             = 5005002
+	CategoryConfError             = 5003002
 	ProductInternalError          = 5004001
 
 	// External pull error codes
