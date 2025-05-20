@@ -9,7 +9,7 @@ import (
 func TestCommonError(t *testing.T) {
 	// 测试创建新的CommonError
 	err := NewCommonError(1001, "test error", "TEST_ERROR")
-	if err.GetErrCode() != 1001 || err.Error() != "test error" || err.GetOutErrCode() != "TEST_ERROR" {
+	if err.ErrorCode() != 1001 || err.Error() != "test error" || err.OutErrCode() != "TEST_ERROR" {
 		t.Errorf("NewCommonError failed: got %v, want ErrCode=1001, ErrMsg=test error, OutErrCode=TEST_ERROR", err)
 	}
 
@@ -18,14 +18,14 @@ func TestCommonError(t *testing.T) {
 		t.Errorf("Error() failed: got %v, want test error", err.Error())
 	}
 
-	// 测试GetOutErrCode
-	if err.GetOutErrCode() != "TEST_ERROR" {
-		t.Errorf("GetOutErrCode() failed: got %v, want TEST_ERROR", err.GetOutErrCode())
+	// 测试OutErrCode
+	if err.OutErrCode() != "TEST_ERROR" {
+		t.Errorf("OutErrCode() failed: got %v, want TEST_ERROR", err.OutErrCode())
 	}
 
-	// 测试GetErrCode
-	if err.GetErrCode() != 1001 {
-		t.Errorf("GetErrCode() failed: got %v, want 1001", err.GetErrCode())
+	// 测试ErrorCode
+	if err.ErrorCode() != 1001 {
+		t.Errorf("ErrorCode() failed: got %v, want 1001", err.ErrorCode())
 	}
 }
 

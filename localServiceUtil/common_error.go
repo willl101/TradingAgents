@@ -22,18 +22,15 @@ func NewCommonError(errCode int32, errMsg string, outErrCode string) *CommonErro
 	}
 }
 
-// Error implements the error interface
 func (err CommonError) Error() string {
 	return err.errMsg
 }
 
-// GetOutErrCode returns the external error code
-func (err CommonError) GetOutErrCode() string {
+func (err CommonError) OutErrCode() string {
 	return err.outErrCode
 }
 
-// GetErrCode returns the internal error code
-func (err CommonError) GetErrCode() int32 {
+func (err CommonError) ErrorCode() int32 {
 	return err.errCode
 }
 
@@ -72,7 +69,7 @@ func ConvertErrorDetails2Error(errorDetailsList ...*ErrorDetails) error {
 			errorDetails.RLock()
 			if errorDetails.errorMap != nil {
 				for key, errDetail := range errorDetails.errorMap {
-					outCode := ConvertInnerToOut(errDetail.GetErrCode())
+					outCode := ConvertInnerToOut(errDetail.ErrorCode())
 					outMessage := GenOutMsg(outCode, errDetail.Error())
 					errMap[key] = OutError{ErrCode: outCode, ErrMsg: outMessage}
 				}
