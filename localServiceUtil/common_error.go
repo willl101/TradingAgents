@@ -8,43 +8,43 @@ import (
 
 // CommonError represents a standardized error structure for the local service
 type CommonError struct {
-	ErrCode    int32  // Internal error code
-	ErrMsg     string // Error message
-	OutErrCode string // External error code
+	errCode    int32  // Internal error code
+	errMsg     string // Error message
+	outErrCode string // External error code
 }
 
 // NewCommonError creates a new CommonError instance
 func NewCommonError(errCode int32, errMsg string, outErrCode string) *CommonError {
 	return &CommonError{
-		ErrCode:    errCode,
-		ErrMsg:     errMsg,
-		OutErrCode: outErrCode,
+		errCode:    errCode,
+		errMsg:     errMsg,
+		outErrCode: outErrCode,
 	}
 }
 
 // Error implements the error interface
 func (err CommonError) Error() string {
-	return err.ErrMsg
+	return err.errMsg
 }
 
 // GetOutErrCode returns the external error code
 func (err CommonError) GetOutErrCode() string {
-	return err.OutErrCode
+	return err.outErrCode
 }
 
 // GetErrCode returns the internal error code
 func (err CommonError) GetErrCode() int32 {
-	return err.ErrCode
+	return err.errCode
 }
 
 // ThrowError creates a new error with the given error code and message
 func ThrowError(innerErrCode int32, errMsg string) error {
-	return &CommonError{ErrCode: innerErrCode, ErrMsg: errMsg, OutErrCode: ConvertInnerToOut(innerErrCode)}
+	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
 }
 
 // ThrowCommonError creates a new CommonError with the given error code and message
 func ThrowCommonError(innerErrCode int32, errMsg string) *CommonError {
-	return &CommonError{ErrCode: innerErrCode, ErrMsg: errMsg, OutErrCode: ConvertInnerToOut(innerErrCode)}
+	return &CommonError{errCode: innerErrCode, errMsg: errMsg, outErrCode: ConvertInnerToOut(innerErrCode)}
 }
 
 // ErrorDetails is a thread-safe structure for managing multiple errors

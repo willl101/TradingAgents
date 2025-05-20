@@ -23,8 +23,8 @@ func TestCheckRpcResponse(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.ErrCode != RpcNoRsp {
-		t.Errorf("Expected ErrCode %d, got %d", RpcNoRsp, commonErr.ErrCode)
+	} else if commonErr.GetErrCode() != RpcNoRsp {
+		t.Errorf("Expected ErrCode %d, got %d", RpcNoRsp, commonErr.GetErrCode())
 	}
 
 	// 测试RPC_FAILED错误
@@ -37,8 +37,8 @@ func TestCheckRpcResponse(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.ErrCode != RpcFail {
-		t.Errorf("Expected ErrCode %d, got %d", RpcFail, commonErr.ErrCode)
+	} else if commonErr.GetErrCode() != RpcFail {
+		t.Errorf("Expected ErrCode %d, got %d", RpcFail, commonErr.GetErrCode())
 	}
 
 	// 测试RPC_STATUS_CODE_NOT_ZERO错误
@@ -55,10 +55,10 @@ func TestCheckRpcResponse(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.ErrCode != bizStatusCode {
-		t.Errorf("Expected ErrCode %d, got %d", bizStatusCode, commonErr.ErrCode)
-	} else if commonErr.ErrMsg != bizStatusMessage {
-		t.Errorf("Expected ErrMsg %s, got %s", bizStatusMessage, commonErr.ErrMsg)
+	} else if commonErr.GetErrCode() != bizStatusCode {
+		t.Errorf("Expected ErrCode %d, got %d", bizStatusCode, commonErr.GetErrCode())
+	} else if commonErr.Error() != bizStatusMessage {
+		t.Errorf("Expected ErrMsg %s, got %s", bizStatusMessage, commonErr.Error())
 	}
 }
 
@@ -90,8 +90,8 @@ func TestCheckExternalResponse(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.OutErrCode != "1001" {
-		t.Errorf("Expected OutErrCode 1001, got %s", commonErr.OutErrCode)
+	} else if commonErr.GetOutErrCode() != "1001" {
+		t.Errorf("Expected OutErrCode 1001, got %s", commonErr.GetOutErrCode())
 	}
 }
 
@@ -108,8 +108,8 @@ func TestHandleExternalError(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.OutErrCode != "1001" {
-		t.Errorf("Expected OutErrCode 1001, got %s", commonErr.OutErrCode)
+	} else if commonErr.GetOutErrCode() != "1001" {
+		t.Errorf("Expected OutErrCode 1001, got %s", commonErr.GetOutErrCode())
 	}
 
 	// 测试无效错误码
@@ -124,8 +124,8 @@ func TestHandleExternalError(t *testing.T) {
 	}
 	if commonErr, ok := err.(*CommonError); !ok {
 		t.Error("Expected CommonError type")
-	} else if commonErr.ErrCode != Unknown {
-		t.Errorf("Expected ErrCode %d, got %d", Unknown, commonErr.ErrCode)
+	} else if commonErr.GetErrCode() != Unknown {
+		t.Errorf("Expected ErrCode %d, got %d", Unknown, commonErr.GetErrCode())
 	}
 }
 

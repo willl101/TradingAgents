@@ -9,7 +9,7 @@ import (
 func TestCommonError(t *testing.T) {
 	// 测试创建新的CommonError
 	err := NewCommonError(1001, "test error", "TEST_ERROR")
-	if err.ErrCode != 1001 || err.ErrMsg != "test error" || err.OutErrCode != "TEST_ERROR" {
+	if err.GetErrCode() != 1001 || err.Error() != "test error" || err.GetOutErrCode() != "TEST_ERROR" {
 		t.Errorf("NewCommonError failed: got %v, want ErrCode=1001, ErrMsg=test error, OutErrCode=TEST_ERROR", err)
 	}
 
