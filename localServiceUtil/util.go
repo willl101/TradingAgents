@@ -134,6 +134,32 @@ func GetOutMsg(code string) string {
 	return "Unknown"
 }
 
+// GetErrorType 根据错误代码的首位数字判断错误类型
+// 0: 成功, 4开头: 业务报错, 5开头: 内部报错, 其他: 未知错误
+func GetErrorType(errorCode int32) string {
+	if errorCode == 0 {
+		return "Success"
+	}
+
+	// 将错误代码转换为字符串以获取首位数字
+	codeStr := fmt.Sprintf("%d", errorCode)
+	if len(codeStr) == 0 {
+		return "Unknown"
+	}
+
+	// 获取首位字符
+	firstChar := codeStr[0]
+
+	switch firstChar {
+	case '4':
+		return "BusinessError"
+	case '5':
+		return "InternalError"
+	default:
+		return "Unknown"
+	}
+}
+
 func GenErrorStruct(outCode string, message string) *platform.ErrorStruct {
 	outMsg := GenOutMsg(outCode, message)
 	httpCode := OutToHttp[outCode]
