@@ -42,6 +42,7 @@ const (
 	// External pull error codes
 	ExtPullInvalidParams  = 4006001
 	ExtPullBusinessError  = 4006002
+	ExtPullEmptyDataError = 4006003
 	ExtPullAuthError      = 4016001
 	ExtPullForbidden      = 4036001
 	ExtPullNotFound       = 4046001
@@ -89,6 +90,7 @@ var innerToName = map[int32]string{
 	// External pull error names
 	ExtPullInvalidParams:  "ExtPullInvalidParams",
 	ExtPullBusinessError:  "ExtPullBusinessError",
+	ExtPullEmptyDataError: "ExtPullEmptyDataError",
 	ExtPullAuthError:      "ExtPullAuthError",
 	ExtPullForbidden:      "ExtPullForbidden",
 	ExtPullNotFound:       "ExtPullNotFound",
@@ -121,6 +123,7 @@ var DownstreamToInner = map[int32]int32{
 	-8000244: ProductInvalidParams,
 	-8000245: ProductInvalidParams,
 	-8000241: ProductInvalidParams,
+	-8000212: ProductInvalidParams,
 	1001004:  MerchantNameExist,
 	2001005:  ShopNameExist,
 	-8000001: ProductIdEmpty,
@@ -141,6 +144,8 @@ var DownstreamToInner = map[int32]int32{
 	1002006:  CategoryConfError,
 	-99999:   ProductInternalError,
 	4009999:  ProductInternalError,
+	-8000247: ExtPullEmptyDataError,
+	-8000248: ExtPullEmptyDataError,
 }
 
 // out error codes
@@ -240,6 +245,7 @@ var InnerToOut = map[int32]string{
 	// External pull error mappings
 	ExtPullInvalidParams:  ExtPullInvalidParamsOut,
 	ExtPullBusinessError:  ExtPullBusinessErrorOut,
+	ExtPullEmptyDataError: ExtPullBusinessErrorOut,
 	ExtPullAuthError:      ExtPullAuthErrorOut,
 	ExtPullForbidden:      ExtPullForbiddenOut,
 	ExtPullNotFound:       ExtPullNotFoundOut,
