@@ -146,6 +146,9 @@ var DownstreamToInner = map[int32]int32{
 	4009999:  ProductInternalError,
 	-8000247: ExtPullEmptyDataError,
 	-8000248: ExtPullEmptyDataError,
+	-8000309: ExtPullEmptyDataError,
+	-8000310: ExtPullEmptyDataError,
+	-8000311: ExtPullEmptyDataError,
 }
 
 // out error codes
