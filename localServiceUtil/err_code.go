@@ -25,6 +25,7 @@ const (
 	ProductShopInvalid            = 4004003
 	MerchantNameExist             = 4002003
 	ShopNameExist                 = 4003003
+	CategoryNotExist              = 4003004
 	ProductSellingPriceGeOriginal = 4004004
 	MerchantPermissionError       = 4032001
 	ShopPermissionError           = 4033001
@@ -146,6 +147,9 @@ var DownstreamToInner = map[int32]int32{
 	4009999:  ProductInternalError,
 	-8000247: ExtPullEmptyDataError,
 	-8000248: ExtPullEmptyDataError,
+	-8000309: ExtPullEmptyDataError,
+	-8000310: ExtPullEmptyDataError,
+	-8000311: ExtPullEmptyDataError,
 }
 
 // out error codes
@@ -214,6 +218,7 @@ var InnerToOut = map[int32]string{
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
+	CategoryNotExist:              InvalidParams,
 	Unknown:                       InternalError,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
