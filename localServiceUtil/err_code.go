@@ -25,6 +25,7 @@ const (
 	ProductShopInvalid            = 4004003
 	MerchantNameExist             = 4002003
 	ShopNameExist                 = 4003003
+	CategoryNotExist              = 4003004
 	ProductSellingPriceGeOriginal = 4004004
 	MerchantPermissionError       = 4032001
 	ShopPermissionError           = 4033001
@@ -217,6 +218,7 @@ var InnerToOut = map[int32]string{
 	MerchantInvalidParams:         InvalidParams,
 	ShopInvalidParams:             InvalidParams,
 	ProductInvalidParams:          InvalidParams,
+	CategoryNotExist:              InvalidParams,
 	Unknown:                       InternalError,
 	MerchantNameEmpty:             MerchantNameError,
 	MerchantNameExist:             MerchantNameError,
