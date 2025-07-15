@@ -7,6 +7,7 @@ from .finnhub_utils import get_data_in_range
 from .newsapi_utils import get_stock_news_newsapi, get_global_news_newsapi
 from .alphavantage_utils import get_stock_news_alphavantage, get_global_news_alphavantage, get_market_sentiment_analysis
 from .bing_utils import get_stock_news_bing, get_global_news_bing, get_market_search_bing, get_trending_topics_bing
+from .fred_utils import get_economic_indicators, get_fed_policy_data, get_inflation_data, get_employment_data
 from dateutil.relativedelta import relativedelta
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -983,3 +984,72 @@ def get_fundamentals_openai(ticker, curr_date):
     )
 
     return response.output[1].content[0].text
+
+
+# === FRED API Functions ===
+def get_fred_economic_indicators(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for data"] = 30,
+):
+    """
+    获取FRED经济指标数据 - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的经济指标数据
+    """
+    return get_economic_indicators(curr_date, look_back_days)
+
+
+def get_fred_fed_policy_data(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for data"] = 90,
+):
+    """
+    获取FRED美联储政策数据 - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的美联储政策数据
+    """
+    return get_fed_policy_data(curr_date, look_back_days)
+
+
+def get_fred_inflation_data(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for data"] = 365,
+):
+    """
+    获取FRED通胀数据 - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的通胀数据
+    """
+    return get_inflation_data(curr_date, look_back_days)
+
+
+def get_fred_employment_data(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for data"] = 90,
+):
+    """
+    获取FRED就业数据 - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的就业数据
+    """
+    return get_employment_data(curr_date, look_back_days)

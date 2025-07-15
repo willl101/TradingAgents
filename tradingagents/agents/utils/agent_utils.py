@@ -417,3 +417,87 @@ class Toolkit:
         )
 
         return openai_fundamentals_results
+
+    @staticmethod
+    @tool
+    def get_fred_economic_indicators(
+        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        look_back_days: Annotated[int, "Number of days to look back for data"] = 30,
+    ):
+        """
+        Retrieve economic indicators from FRED (Federal Reserve Economic Data) API.
+        Args:
+            curr_date (str): Current date in yyyy-mm-dd format
+            look_back_days (int): Number of days to look back for data, default is 30
+        Returns:
+            str: A formatted string containing economic indicators like GDP, CPI, unemployment rate, etc.
+        """
+        
+        fred_economic_results = interface.get_fred_economic_indicators(
+            curr_date, look_back_days
+        )
+        
+        return fred_economic_results
+
+    @staticmethod
+    @tool
+    def get_fred_fed_policy_data(
+        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        look_back_days: Annotated[int, "Number of days to look back for data"] = 90,
+    ):
+        """
+        Retrieve Federal Reserve policy data from FRED API.
+        Args:
+            curr_date (str): Current date in yyyy-mm-dd format
+            look_back_days (int): Number of days to look back for data, default is 90
+        Returns:
+            str: A formatted string containing Fed policy indicators like interest rates, money supply, etc.
+        """
+        
+        fred_fed_policy_results = interface.get_fred_fed_policy_data(
+            curr_date, look_back_days
+        )
+        
+        return fred_fed_policy_results
+
+    @staticmethod
+    @tool
+    def get_fred_inflation_data(
+        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        look_back_days: Annotated[int, "Number of days to look back for data"] = 365,
+    ):
+        """
+        Retrieve inflation data from FRED API.
+        Args:
+            curr_date (str): Current date in yyyy-mm-dd format
+            look_back_days (int): Number of days to look back for data, default is 365
+        Returns:
+            str: A formatted string containing inflation indicators like CPI, PCE, PPI, etc.
+        """
+        
+        fred_inflation_results = interface.get_fred_inflation_data(
+            curr_date, look_back_days
+        )
+        
+        return fred_inflation_results
+
+    @staticmethod
+    @tool
+    def get_fred_employment_data(
+        curr_date: Annotated[str, "Current date in yyyy-mm-dd format"],
+        look_back_days: Annotated[int, "Number of days to look back for data"] = 90,
+    ):
+        """
+        Retrieve employment data from FRED API.
+        Args:
+            curr_date (str): Current date in yyyy-mm-dd format
+            look_back_days (int): Number of days to look back for data, default is 90
+        Returns:
+            str: A formatted string containing employment indicators like unemployment rate, payrolls, etc.
+        """
+        
+        fred_employment_results = interface.get_fred_employment_data(
+            curr_date, look_back_days
+        )
+        
+        return fred_employment_results

@@ -6,6 +6,7 @@ from .analysts.fundamentals_analyst import create_fundamentals_analyst
 from .analysts.market_analyst import create_market_analyst
 from .analysts.news_analyst import create_news_analyst
 from .analysts.social_media_analyst import create_social_media_analyst
+from .analysts.macro_economic_analyst import create_macro_economic_analyst
 
 from .researchers.bear_researcher import create_bear_researcher
 from .researchers.bull_researcher import create_bull_researcher
@@ -19,6 +20,8 @@ from .managers.risk_manager import create_risk_manager
 
 from .trader.trader import create_trader
 
+from .synthesizers.signal_synthesizer import create_signal_synthesizer
+
 __all__ = [
     "FinancialSituationMemory",
     "Toolkit",
@@ -31,11 +34,13 @@ __all__ = [
     "create_research_manager",
     "create_fundamentals_analyst",
     "create_market_analyst",
+    "create_macro_economic_analyst",
     "create_neutral_debator",
     "create_news_analyst",
     "create_risky_debator",
     "create_risk_manager",
     "create_safe_debator",
+    "create_signal_synthesizer",
     "create_social_media_analyst",
     "create_trader",
 ]

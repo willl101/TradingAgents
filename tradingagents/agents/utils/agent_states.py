@@ -60,7 +60,11 @@ class AgentState(MessagesState):
         str, "Report from the News Researcher of current world affairs"
     ]
     fundamentals_report: Annotated[str, "Report from the Fundamentals Researcher"]
+    macro_economic_report: Annotated[str, "Report from the Macro-Economic Analyst"]
 
+    # signal synthesis step
+    synthesized_signal: Annotated[str, "Synthesized signal from the Signal Synthesizer"]
+    
     # researcher team discussion step
     investment_debate_state: Annotated[
         InvestDebateState, "Current state of the debate on if to invest or not"

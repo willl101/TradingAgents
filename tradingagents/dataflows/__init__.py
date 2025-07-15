@@ -23,6 +23,11 @@ from .interface import (
     # Market data functions
     get_YFin_data_window,
     get_YFin_data,
+    # FRED API functions
+    get_fred_economic_indicators,
+    get_fred_fed_policy_data,
+    get_fred_inflation_data,
+    get_fred_employment_data,
 )
 
 __all__ = [
@@ -43,4 +48,9 @@ __all__ = [
     # Market data functions
     "get_YFin_data_window",
     "get_YFin_data",
+    # FRED API functions
+    "get_fred_economic_indicators",
+    "get_fred_fed_policy_data",
+    "get_fred_inflation_data",
+    "get_fred_employment_data",
 ]
