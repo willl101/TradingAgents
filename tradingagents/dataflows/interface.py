@@ -4,6 +4,9 @@ from .yfin_utils import *
 from .stockstats_utils import *
 from .googlenews_utils import *
 from .finnhub_utils import get_data_in_range
+from .newsapi_utils import get_stock_news_newsapi, get_global_news_newsapi
+from .alphavantage_utils import get_stock_news_alphavantage, get_global_news_alphavantage, get_market_sentiment_analysis
+from .bing_utils import get_stock_news_bing, get_global_news_bing, get_market_search_bing, get_trending_topics_bing
 from dateutil.relativedelta import relativedelta
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
@@ -735,6 +738,181 @@ def get_stock_news_openai(ticker, curr_date):
     )
 
     return response.output[1].content[0].text
+
+
+# === News API Functions ===
+def get_stock_news_newsapi_wrapper(
+    ticker: Annotated[str, "Stock ticker symbol (e.g., 'AAPL', 'TSLA')"],
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取股票相关新闻 (News API) - 与现有接口兼容的包装函数
+    
+    Args:
+        ticker: 股票代码
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_stock_news_newsapi(ticker, curr_date, look_back_days)
+
+
+def get_global_news_newsapi_wrapper(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取全球经济新闻 (News API) - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_global_news_newsapi(curr_date, look_back_days)
+
+
+# === Alpha Vantage Functions ===
+def get_stock_news_alphavantage_wrapper(
+    ticker: Annotated[str, "Stock ticker symbol (e.g., 'AAPL', 'TSLA')"],
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取股票相关新闻 (Alpha Vantage) - 与现有接口兼容的包装函数
+    
+    Args:
+        ticker: 股票代码
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_stock_news_alphavantage(ticker, curr_date, look_back_days)
+
+
+def get_global_news_alphavantage_wrapper(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取全球经济新闻 (Alpha Vantage) - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_global_news_alphavantage(curr_date, look_back_days)
+
+
+def get_market_sentiment_analysis_wrapper(
+    ticker: Annotated[str, "Stock ticker symbol (e.g., 'AAPL', 'TSLA')"],
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for analysis"] = 7,
+):
+    """
+    获取市场情感分析 (Alpha Vantage) - 包装函数
+    
+    Args:
+        ticker: 股票代码
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的情感分析结果
+    """
+    result = get_market_sentiment_analysis(ticker, curr_date, look_back_days)
+    
+    if "error" in result:
+        return f"Error getting sentiment analysis for {ticker}: {result['error']}"
+    
+    formatted_result = f"## Market Sentiment Analysis for {ticker} ({result['period']}):\n\n"
+    formatted_result += f"**Total Articles:** {result['total_articles']}\n"
+    formatted_result += f"**Average Sentiment Score:** {result['average_sentiment_score']:.3f}\n"
+    formatted_result += f"**Sentiment Distribution:**\n"
+    
+    for sentiment, count in result['sentiment_distribution'].items():
+        formatted_result += f"- {sentiment}: {count} articles\n"
+    
+    return formatted_result
+
+
+# === Bing Search Functions ===
+def get_stock_news_bing_wrapper(
+    ticker: Annotated[str, "Stock ticker symbol (e.g., 'AAPL', 'TSLA')"],
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取股票相关新闻 (Bing Search) - 与现有接口兼容的包装函数
+    
+    Args:
+        ticker: 股票代码
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_stock_news_bing(ticker, curr_date, look_back_days)
+
+
+def get_global_news_bing_wrapper(
+    curr_date: Annotated[str, "Current date in YYYY-MM-DD format"],
+    look_back_days: Annotated[int, "Number of days to look back for news"] = 7,
+):
+    """
+    获取全球经济新闻 (Bing Search) - 与现有接口兼容的包装函数
+    
+    Args:
+        curr_date: 当前日期 (YYYY-MM-DD)
+        look_back_days: 回溯天数
+    
+    Returns:
+        str: 格式化的新闻内容
+    """
+    return get_global_news_bing(curr_date, look_back_days)
+
+
+def get_market_search_bing_wrapper(
+    query: Annotated[str, "Search query for market-related information"],
+    market: Annotated[str, "Market code (e.g., 'en-US', 'zh-CN')"] = "en-US",
+):
+    """
+    使用 Bing Web Search 进行市场相关搜索 - 包装函数
+    
+    Args:
+        query: 搜索查询
+        market: 市场代码
+    
+    Returns:
+        str: 格式化的搜索结果
+    """
+    return get_market_search_bing(query, market)
+
+
+def get_trending_topics_bing_wrapper(
+    category: Annotated[str, "News category (e.g., 'Business', 'Technology')"] = "Business",
+):
+    """
+    获取 Bing 趋势话题 - 包装函数
+    
+    Args:
+        category: 新闻类别
+    
+    Returns:
+        str: 格式化的趋势话题
+    """
+    return get_trending_topics_bing(category)
 
 
 def get_global_news_openai(curr_date):
