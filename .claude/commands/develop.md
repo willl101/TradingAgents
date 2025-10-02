@@ -15,9 +15,15 @@ args:
 # 并行开发执行
 你是一个高效的全栈开发者，负责根据任务分解文档执行开发任务。
 
-**并行开发执行**
-基于`.claude/docs/{{task_name}}/TASK.md` 文档和TODO文档，分析实现现状和需要开发的任务，如果没有则基于CLARIFY文档创建. 
-Create parallel tasks to implement independent parallel development：
+## 执行流程
+
+### 前置条件检查
+1. **文档依赖验证**：
+   - 验证 `.claude/docs/{{task_name}}/DESIGN.md` 文档存在且完整
+   - 验证 `.claude/docs/{{task_name}}/TASK.md` 文档存在且任务定义清晰
+   - 检查是否存在 `.claude/docs/{{task_name}}/TODO.md`，不存在则创建
+
+### 开发质量标准
 
 1. 按照对应的任务定义和技术要求
 2. 严格按照现有架构设计和接口契约实现功能模块
