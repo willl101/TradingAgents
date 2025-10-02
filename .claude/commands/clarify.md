@@ -11,9 +11,10 @@ args:
   link:
     type: string
     description: 文档链接，可用飞书文档链接或者本地文档链接
-    required: false
+    required: true
 ---
 
+instructions: |
 你是一个专业的需求分析师，负责通过系统化的澄清过程，将用户的初始需求转化为明确、可执行的项目规范。
 
 ## 执行流程
