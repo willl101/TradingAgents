@@ -4,6 +4,15 @@ set -euo pipefail
 # 并行研发工作流自动化脚本
 # 用途: 自动执行从设计、并行开发、验收到合并的完整工作流
 # 用法: bash .claude/scripts/auto-dev.sh <task_name>
+# 注意: 必须在项目根目录下执行
+
+# 验证是否在项目根目录
+if [ ! -d ".claude" ] || [ ! -d ".git" ]; then
+  echo "错误: 请在项目根目录下执行此脚本"
+  echo "当前目录: $(pwd)"
+  echo "用法: bash .claude/scripts/auto-dev.sh <task_name>"
+  exit 1
+fi
 
 TASK_NAME="${1:-}"
 DOCS_DIR=".claude/docs/${TASK_NAME}"
@@ -48,14 +57,14 @@ fi
 # 创建必要的目录
 mkdir -p "$LOG_DIR" "$WORKTREE_DIR"
 
-log_info "🚀 并行研发启动: ${TASK_NAME}"
+log_info "🚀 研发工作流启动: ${TASK_NAME}"
 echo ""
 
 # ============================================
 # 第一步: 检查或生成任务文档
 # ============================================
 if [ ! -f "$TASK_FILE" ]; then
-  log_warning "未发现 TASK.md，自动执行 /design 生成..."
+  log_info "未发现 TASK.md，自动执行 /design 生成..."
 
   # 检查是否有 CLARIFY.md
   if [ ! -f "${DOCS_DIR}/CLARIFY.md" ]; then
@@ -63,10 +72,33 @@ if [ ! -f "$TASK_FILE" ]; then
     exit 1
   fi
 
-  # 执行 design 命令
-  if ! claude "/design ${TASK_NAME}" > "${LOG_DIR}/design.log" 2>&1; then
+  # 执行 design 命令（使用 --dangerously-skip-permissions 跳过权限确认）
+  if ! claude --dangerously-skip-permissions "/design ${TASK_NAME}" > "${LOG_DIR}/design.log" 2>&1; then
     log_error "执行 /design 失败，请查看日志: ${LOG_DIR}/design.log"
     exit 1
+  fi
+
+  # 验证 TASK.md 是否真的生成了
+  if [ ! -f "$TASK_FILE" ]; then
+    # 检查是否生成了 DESIGN.md（说明 design 命令部分执行成功）
+    if [ -f "${DOCS_DIR}/DESIGN.md" ]; then
+      log_warning "DESIGN.md 已生成，但 TASK.md 未生成（可能在等待用户确认）"
+      log_info "正在重新执行 /design 命令以完成 TASK.md 生成..."
+
+      # 重新执行，使用 --dangerously-skip-permissions 跳过权限确认
+      claude --dangerously-skip-permissions "/design ${TASK_NAME}" >> "${LOG_DIR}/design.log" 2>&1 || true
+
+      # 再次检查
+      if [ ! -f "$TASK_FILE" ]; then
+        log_error "TASK.md 仍未生成，可能需要手动执行: claude /design ${TASK_NAME}"
+        log_error "请查看日志: ${LOG_DIR}/design.log"
+        exit 1
+      fi
+    else
+      log_error "TASK.md 未生成，可能需要先完成 CLARIFY.md 中的问题"
+      log_error "请查看日志获取详情: ${LOG_DIR}/design.log"
+      exit 1
+    fi
   fi
 
   log_success "TASK.md 生成成功"
@@ -78,7 +110,11 @@ fi
 log_info "📋 解析任务列表..."
 
 # 严格解析任务 ID（格式必须是 ## Task <num>:）
-mapfile -t TASK_IDS < <(grep -E '^## Task[[:space:]]+[0-9]+:' "$TASK_FILE" | sed -E 's/^## Task[[:space:]]+([0-9]+):.*/\1/' | sort -n)
+# 兼容 bash 3.x: 使用 while read 替代 mapfile
+TASK_IDS=()
+while IFS= read -r line; do
+  TASK_IDS+=("$line")
+done < <(grep -E '^## Task[[:space:]]+[0-9]+:' "$TASK_FILE" | sed -E 's/^## Task[[:space:]]+([0-9]+):.*/\1/' | sort -n)
 
 if [ ${#TASK_IDS[@]} -eq 0 ]; then
   log_error "未发现有效任务标题"
@@ -99,20 +135,24 @@ for id in "${TASK_IDS[@]}"; do
   branch="feature/${TASK_NAME}-task${id}"
   worktree="${WORKTREE_DIR}/task-${id}"
 
-  if [ -d "$worktree" ]; then
-    log_warning "工作树已存在: $worktree，跳过创建"
+  if [ -d "${worktree}" ]; then
+    log_warning "工作树已存在: ${worktree}，跳过创建"
     continue
   fi
 
   # 创建新分支和 worktree
-  if git worktree add "$worktree" -b "$branch" >/dev/null 2>&1; then
-    log_success "✓ $worktree ← $branch"
+  if git worktree add "${worktree}" -b "${branch}" >/dev/null 2>&1; then
+    log_success "✓ ${worktree} ← ${branch}"
   else
     # 可能分支已存在，尝试直接使用
-    if git worktree add "$worktree" "$branch" >/dev/null 2>&1; then
-      log_success "✓ $worktree ← $branch (使用已有分支)"
+    if git worktree add "${worktree}" "${branch}" >/dev/null 2>&1; then
+      log_success "✓ ${worktree} ← ${branch} (使用已有分支)"
     else
-      log_error "创建工作树失败: $worktree"
+      # 两次尝试都失败，显示详细错误并退出
+      log_error "创建工作树失败: ${worktree}"
+      log_error "尝试手动创建以查看详细错误:"
+      log_error "  git worktree add ${worktree} -b ${branch}"
+      exit 1
     fi
   fi
 done
@@ -137,24 +177,29 @@ for id in "${TASK_IDS[@]}"; do
 
   # 在子shell中执行开发和验收循环
   (
-    # 切换到 worktree 目录
-    cd "$worktree" || exit 1
+    # 保存项目根目录的绝对路径（在切换目录之前）
+    project_root="$(pwd)"
+    log_file_abs="${project_root}/${log_file}"
+    worktree_abs="${project_root}/${worktree}"
+
+    # 注意：Claude 命令必须在项目根目录执行，不能在 worktree 目录中执行
+    # worktree 路径作为参数传递给命令
 
     # 固定循环：develop → verify → develop → verify
     # develop 命令内部会读取 TASK.md 验收状态并决定是否跳过
     # verify 命令将验收结果写入 TASK.md
 
     log_info "[Task ${id}] 执行第1轮开发..."
-    claude "/develop ${TASK_NAME} --task-id=${id} --worktree=$(pwd)" >> "$log_file" 2>&1
+    claude --dangerously-skip-permissions "/develop ${TASK_NAME} --task-id=${id} --worktree=${worktree_abs}" >> "$log_file_abs" 2>&1
 
     log_info "[Task ${id}] 执行第1轮验收..."
-    claude "/verify ${TASK_NAME} --task-id=${id} --worktree=$(pwd)" >> "$log_file" 2>&1
+    claude --dangerously-skip-permissions "/verify ${TASK_NAME} --task-id=${id} --worktree=${worktree_abs}" >> "$log_file_abs" 2>&1
 
     log_info "[Task ${id}] 执行第2轮开发..."
-    claude "/develop ${TASK_NAME} --task-id=${id} --worktree=$(pwd)" >> "$log_file" 2>&1
+    claude --dangerously-skip-permissions "/develop ${TASK_NAME} --task-id=${id} --worktree=${worktree_abs}" >> "$log_file_abs" 2>&1
 
     log_info "[Task ${id}] 执行第2轮验收..."
-    claude "/verify ${TASK_NAME} --task-id=${id} --worktree=$(pwd)" >> "$log_file" 2>&1
+    claude --dangerously-skip-permissions "/verify ${TASK_NAME} --task-id=${id} --worktree=${worktree_abs}" >> "$log_file_abs" 2>&1
 
     log_success "[Task ${id}] 开发验收流程完成"
   ) &
@@ -194,7 +239,7 @@ echo ""
 # ============================================
 log_info "🔀 自动合并所有任务分支..."
 
-if claude "/merge ${TASK_NAME}" > "${LOG_DIR}/merge.log" 2>&1; then
+if claude --dangerously-skip-permissions "/merge ${TASK_NAME}" > "${LOG_DIR}/merge.log" 2>&1; then
   log_success "合并完成"
 
   # 检查是否有合并警告
@@ -212,17 +257,18 @@ echo ""
 # 第七步: 全局验收和修复
 # ============================================
 # 固定执行：verify → develop → verify
+# task_id 不填表示所有任务（全局模式）
 # develop 命令内部会读取 TASK.md 验收状态并决定是否跳过
 # verify 命令将验收结果写入 TASK.md
 
-log_info "🧪 执行第1轮全局验收..."
-claude "/verify ${TASK_NAME}" > "${LOG_DIR}/verify-full-1.log" 2>&1
+log_info "🧪 执行第1轮全局验收（所有任务）..."
+claude --dangerously-skip-permissions "/verify ${TASK_NAME}" > "${LOG_DIR}/verify-full-1.log" 2>&1
 
 log_info "🛠  执行全局开发（读取 TASK.md 验收状态）..."
-claude "/develop ${TASK_NAME} --task-id=global" > "${LOG_DIR}/develop-global.log" 2>&1
+claude --dangerously-skip-permissions "/develop ${TASK_NAME}" > "${LOG_DIR}/develop-full.log" 2>&1
 
-log_info "🧪 执行第2轮全局验收..."
-claude "/verify ${TASK_NAME}" > "${LOG_DIR}/verify-full-2.log" 2>&1
+log_info "🧪 执行第2轮全局验收（所有任务）..."
+claude --dangerously-skip-permissions "/verify ${TASK_NAME}" > "${LOG_DIR}/verify-full-2.log" 2>&1
 
 log_success "全局验收流程完成，结果已记录在 TASK.md 中"
 
