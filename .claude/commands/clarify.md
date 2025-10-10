@@ -11,7 +11,7 @@ args:
   link:
     type: string
     description: 文档链接，可用飞书文档链接或者本地文档链接
-    required: true
+    required: false
 ---
 
 instructions: |
