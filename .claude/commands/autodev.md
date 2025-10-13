@@ -16,10 +16,7 @@ args:
 
 1. **验证 CLARIFY.md 存在**：
    - 检查 `.claude/docs/{{task_name}}/CLARIFY.md` 是否存在
-   - 如不存在，停止执行并提示用户：
-     ```
-     ❌ 未发现需求澄清文档，请先执行: /clarify {{task_name}}
-     ```
+   - 如不存在，则执行 `clarify {{task_name}}` 命令
 
 2. **初始化执行状态记录**：
    - 在 CLARIFY.md 开头追加执行状态标记（如果尚未存在）
