@@ -1,6 +1,6 @@
 ---
 name: dev
-description: PROACTIVE - Intelligent development workflow for all coding tasks. Automatically judges complexity and fast-tracks simple changes while orchestrating parallel development for complex features. Your primary skill for any development request.
+description: PROACTIVE - Primary skill for implementing features, building systems, writing code, and developing functionality. Automatically judges task complexity - fast-tracks simple implementations while orchestrating parallel development for complex multi-module features. TRIGGER KEYWORDS (中英文): implement/实现, build/构建, create/创建, develop/开发, code/编码, add/添加, integrate/集成, 接入, write/编写, new/新增. Use when user requests any development work including new features, API integrations, system components, or multi-file changes. DO NOT use for simple file reads, searches, or Q&A about existing code.
 ---
 
 # Dev Skill - 智能开发工作流

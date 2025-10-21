@@ -1,6 +1,6 @@
 ---
 name: clarify
-description: PROACTIVE - Use when user request is vague, missing details, or has multiple possible interpretations. Automatically transforms unclear needs into clear specifications through intelligent Q&A. Trigger signals: generic terms like "optimize", "improve", "system", or missing tech stack/acceptance criteria.
+description: PROACTIVE - Use when user request is vague, missing details, or has multiple possible interpretations. Automatically transforms unclear needs into clear specifications through intelligent Q&A. TRIGGER SIGNALS: generic terms (optimize/优化, improve/改进, system/系统), missing tech stack/API details (e.g., "接入XXX" without specs), unclear scope, no acceptance criteria, ambiguous requirements. ALWAYS use before dev skill if requirements are incomplete or underspecified.
 ---
 
 # 需求澄清 Skill

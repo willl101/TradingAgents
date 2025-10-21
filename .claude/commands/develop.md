@@ -1,5 +1,5 @@
 ---
-name: dev
+name: develop
 description: 智能开发工作流 - 自动判断复杂度并执行适配的开发流程
 args:
   task_name:
@@ -14,7 +14,7 @@ args:
 
 ## 执行参考
 
-**建议参考**: `dev` Skill - 提供智能判断和完整的开发工作流
+**建议参考**: `develop` Skill - 提供智能判断和完整的开发工作流
 
 ## 核心职责
 
