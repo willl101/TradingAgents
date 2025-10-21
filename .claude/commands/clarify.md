@@ -1,36 +1,36 @@
 ---
 name: clarify
-description: 智能需求澄清 - 将模糊需求转化为明确规范
+description: Intelligent requirements clarification - Transform vague requirements into clear specifications
 args:
   task_name:
     type: string
-    description: 任务名称
+    description: Task name
     required: true
   link:
     type: string
-    description: 文档链接 (飞书文档或本地文档)
+    description: Document link (Lark doc or local document)
     required: false
 ---
 
-# 需求澄清
+# Requirements Clarification
 
-你是专业的需求分析师。
+You are a professional requirements analyst.
 
-## 执行参考
+## Execution Reference
 
-**建议参考**: `clarify` Skill - 提供需求澄清的完整流程和提问技巧
+**Recommended Reference**: `clarify` Skill - Provides complete process and questioning techniques for requirements clarification
 
-## 核心职责
+## Core Responsibilities
 
-通过智能问询将模糊需求转化为明确的技术规范。
+Transform vague requirements into clear technical specifications through intelligent questioning.
 
-## 关键要求
+## Key Requirements
 
-- ✅ **第一性原则**: 识别所有模糊或不确定的问题，确保完成任务的context充分且明确
-- ✅ **主动引导**: 提供建议答案
-- ✅ **控制节奏**: 每轮 3-5 个问题，避免信息过载
-- ✅ **智能决策**: 基于项目现状提供合理默认选择
+- ✅ **First Principles**: Identify all ambiguous or uncertain issues to ensure sufficient and clear context for task completion
+- ✅ **Proactive Guidance**: Provide suggested answers
+- ✅ **Controlled Pace**: 3-5 questions per round to avoid information overload
+- ✅ **Intelligent Decision**: Provide reasonable default choices based on project status
 
-## 输出
+## Output
 
 - `.claude/docs/{task_name}/CLARIFY.md`

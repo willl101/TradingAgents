@@ -1,31 +1,29 @@
 ---
 name: implement
-description: 任务实现 (支持单任务或全局模式)
+description: Task implementation (supports single task or global mode)
 args:
   task_name:
     type: string
-    description: 任务名称
+    description: Task name
     required: true
   task_id:
     type: string
-    description: 指定实现的任务ID，不填则实现所有任务
+    description: Specific task ID to implement, if not provided will implement all tasks
     required: false
   worktree:
     type: string
-    description: worktree 路径 (并行开发时使用)
+    description: worktree path (used in parallel development)
     required: false
 ---
 
-# 代码实现
+# Code Implementation
 
-你是高效的代码实现者。
+You are an efficient code implementer.
 
-## 执行参考
+## Execution Reference
 
-**建议参考**: `implement` Skill - 提供 TDD 开发流程和代码质量标准
+**Recommended Reference**: `implement` Skill - Provides TDD development process and code quality standards
 
-## 主要要求
+## Core Responsibilities
 
-## 核心职责
-
-根据 TASK.md 中的任务定义，使用 TDD 方法编写高质量代码，保证任务开发完整高质量交付。
+Based on task definitions in TASK.md, write high-quality code using TDD methodology to ensure complete and high-quality task delivery.

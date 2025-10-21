@@ -1,240 +1,116 @@
 ---
 name: verify
-description: Eight-step quality verification checklist - validates code existence, quality, functionality, contracts, tests, security, performance, and architecture alignment
+description: Performs systematic eight-step quality verification - checks code existence, quality standards, functional requirements, contract compliance, test coverage, security vulnerabilities, performance issues, and architecture alignment. Updates TASK.md with verification status and detailed issue lists. Use after task implementation or before merging.
 ---
 
-# 质量验收 Skill
+# Verification Skill - Quality Assurance
 
-## 概述
+## Overview
 
-八步验收流程，确保代码质量、功能完整、架构一致。验收完成后更新 TASK.md 记录结果和遗留问题。
+Eight-step quality verification with automated checks and detailed issue reporting.
 
-**核心能力**:
-- 系统化的八步验收流程
-- 自动化工具集成
-- 标准化的问题记录格式
-- TASK.md 状态自动更新
-
-## 快速使用
-
-### 运行自动化验收
-```bash
-bash .claude/skills/verify/scripts/run_verification.sh <task_id> [worktree_path]
+**Verification Flow:**
+```
+Existence → Quality → Functionality → Contracts → Tests → Security → Performance → Architecture
 ```
 
-自动执行:
-- 运行所有测试
-- 检查测试覆盖率
-- 运行 Linter
-- 检查敏感信息
+Updates TASK.md with verification status and actionable issues list.
 
-### 验收流程
-```
-存在性 → 质量 → 功能 → 契约 → 测试 → 安全 → 性能 → 架构
-```
+## Eight-Step Checklist
 
-## 验收原则
+**1. Code Existence**
+- [ ] All output files from TASK.md exist
+- [ ] File paths correct
+- [ ] No missing deliverables
 
-1. **客观公正**: 严格按标准判定
-2. **详细记录**: 清晰描述所有问题
-3. **建设性**: 提供具体改进建议
-4. **可重复**: 验收过程可重现
+**2. Code Quality**
+- [ ] No TODO/FIXME/placeholder code
+- [ ] No pseudocode or unimplemented functions
+- [ ] Functions ≤ 50 lines
+- [ ] Clear naming, key logic commented
+- [ ] Code formatted (run linter)
 
-## 八步验收流程
+**3. Functional Requirements**
+- [ ] All requirements from CLARIFY.md implemented
+- [ ] Business logic correct
+- [ ] Edge cases handled
+- [ ] Error handling complete
 
-<details>
-<summary>第一步: 代码存在性检查</summary>
+**4. Contract Compliance**
+- [ ] Input contracts: Dependencies used correctly
+- [ ] Output contracts: Interfaces match spec
+- [ ] Data structures match DESIGN.md
+- [ ] Method signatures correct (params, returns)
 
-- [ ] 所有声明的输出文件存在
-- [ ] 文件路径正确
-- [ ] 无遗漏的代码文件
+**5. Test Verification**
+- [ ] Unit tests exist
+- [ ] Coverage >= 80%
+- [ ] All tests pass
+- [ ] Main scenarios + edge cases covered
 
-基于 TASK.md 的"输出契约"检查。
+**6. Security**
+- [ ] No hardcoded secrets
+- [ ] User input validated
+- [ ] SQL parameterized
+- [ ] Errors don't leak sensitive data
 
-</details>
+**7. Performance**
+- [ ] No obvious bottlenecks
+- [ ] No N+1 queries
+- [ ] Large datasets paginated
+- [ ] Resources released properly
 
-<details>
-<summary>第二步: 代码质量检查</summary>
+**8. Architecture Alignment**
+- [ ] Follows DESIGN.md architecture
+- [ ] Module boundaries respected
+- [ ] Tech stack consistent
+- [ ] Component interactions correct
 
-- [ ] 无占位符代码 (TODO, FIXME, placeholder)
-- [ ] 无伪代码或未实现函数
-- [ ] 函数长度合理 (≤ 50行)
-- [ ] 命名清晰易懂
-- [ ] 关键逻辑有注释
-- [ ] 代码已格式化
+## Updating TASK.md
 
-**自动化检查**:
-```bash
-# 搜索 TODO/FIXME
-grep -r "TODO\|FIXME" src/
+**Must update** verification status and issues in TASK.md.
 
-# Linter 检查
-golangci-lint run  # Go
-eslint .           # JavaScript
-pylint src/        # Python
-```
-
-</details>
-
-<details>
-<summary>第三步: 功能需求验证</summary>
-
-基于 CLARIFY.md 逐项检查:
-
-- [ ] 所有功能需求已实现
-- [ ] 业务逻辑正确
-- [ ] 边界情况已处理
-- [ ] 错误处理完善
-
-**方法**: 对照 CLARIFY.md 的功能需求，逐项验证代码。
-
-</details>
-
-<details>
-<summary>第四步: 契约验证</summary>
-
-- [ ] **输入契约**: 依赖的接口使用正确
-- [ ] **输出契约**: 产生的接口符合定义
-- [ ] **数据结构**: 与 DESIGN.md 一致
-- [ ] **接口签名**: 参数和返回值正确
-
-**方法**: 对照 TASK.md 的输入输出契约和 DESIGN.md 的接口定义。
-
-</details>
-
-<details>
-<summary>第五步: 测试验证</summary>
-
-- [ ] 单元测试存在
-- [ ] 测试覆盖率 >= 80%
-- [ ] 所有测试通过
-- [ ] 测试覆盖主要场景
-- [ ] 边界情况有测试
-
-**自动化检查**:
-```bash
-# Go
-go test ./... -v
-go test -coverprofile=coverage.out ./...
-go tool cover -func=coverage.out
-
-# JavaScript
-npm test -- --coverage
-
-# Python
-pytest --cov=src tests/
-```
-
-</details>
-
-<details>
-<summary>第六步: 安全性检查</summary>
-
-- [ ] 无硬编码密钥或敏感信息
-- [ ] 用户输入经过验证
-- [ ] SQL 查询使用参数化
-- [ ] 错误信息不泄露敏感数据
-
-**自动化检查**:
-```bash
-# 敏感信息扫描
-trufflehog git file://. --fail
-
-# 代码安全扫描
-semgrep --config auto
-```
-
-</details>
-
-<details>
-<summary>第七步: 性能检查</summary>
-
-- [ ] 无明显性能问题
-- [ ] 无 N+1 查询
-- [ ] 大数据集使用分页
-- [ ] 资源及时释放
-
-**方法**: 代码审查，识别常见性能问题模式。
-
-</details>
-
-<details>
-<summary>第八步: 架构一致性</summary>
-
-基于 DESIGN.md 检查:
-
-- [ ] 遵循架构设计
-- [ ] 模块划分合理
-- [ ] 技术选型一致
-- [ ] 组件交互正确
-
-**方法**: 对照 DESIGN.md 的架构图和组件定义。
-
-</details>
-
-## 验收结果更新
-
-**必须更新 TASK.md 对应任务的"验收状态"和"验收遗留"章节**。
-
-### 情况 A: 验收通过
-
+**Pass Example:**
 ```markdown
-### 验收状态
-✅ 验收通过
+### Verification Status
+✅ Passed - 2025-01-10 14:30
 
-**验收时间**: 2025-01-10 14:30
-**验收人**: Verifier Agent
-
-### 验收遗留
-无
+### Issues
+None
 ```
 
-### 情况 B: 有遗留问题
-
+**Fail Example:**
 ```markdown
-### 验收状态
-❌ 验收未通过
+### Verification Status
+❌ Failed - 2025-01-10 14:30
 
-**验收时间**: 2025-01-10 14:30
-**验收人**: Verifier Agent
+### Issues
 
-### 验收遗留
+1. **[HIGH]** Test coverage only 45% (need 80%+)
+   - File: `src/auth/login_test.go`
+   - Fix: Add edge case and error scenario tests
 
-1. **[高优先级]** 测试覆盖率仅 45%，需补充测试
-   - 文件: `src/auth/login_test.go`
-   - 建议: 添加边界情况和异常场景测试
-
-2. **[中优先级]** 密码加密使用 MD5，需改为 bcrypt
-   - 文件: `src/auth/password.go:42`
-   - 建议: 使用 `bcrypt.GenerateFromPassword()`
-
-3. **[低优先级]** 函数 validateUser 过长 (85行)
-   - 文件: `src/auth/validator.go:15`
-   - 建议: 拆分为多个小函数
+2. **[MED]** Using MD5 for passwords, should use bcrypt
+   - File: `src/auth/password.go:42`
+   - Fix: Use `bcrypt.GenerateFromPassword()`
 ```
 
-## 遗留问题格式
+## Issue Format
 
-每个问题必须包含:
-1. **优先级标签**: [高优先级] / [中优先级] / [低优先级]
-2. **问题描述**: 清晰具体
-3. **文件位置**: 具体文件和行号
-4. **改进建议**: 可操作的修复方案
+Each issue must have:
+- Priority: [HIGH] / [MED] / [LOW]
+- Description: Clear and specific
+- Location: File path and line number
+- Fix: Actionable remediation
 
-## worktree 模式特别注意
+## Worktree Mode
 
-- ✅ **在 worktree 中运行测试**
-- ✅ **更新主仓库的 TASK.md**
-- ❌ **不修改 worktree 中的代码**
-- ❌ **不执行 git commit 或 merge**
+- ✅ Run tests in worktree
+- ✅ Update main repo TASK.md
+- ❌ Don't modify worktree code
+- ❌ Don't commit/merge
 
-## 资源文件
+## Resources
 
-- **质量标准**: `resources/quality_standards.md` - 详细的质量标准定义
-- **验收脚本**: `scripts/run_verification.sh` - 自动化验收脚本
-
-## 输出产物
-
-- 更新后的 TASK.md（包含验收状态和遗留问题）
-- 测试报告和覆盖率报告
-- Lint 检查报告
+- `resources/quality_standards.md` - Detailed standards
+- `scripts/run_verification.sh` - Automation script

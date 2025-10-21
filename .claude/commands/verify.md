@@ -1,27 +1,27 @@
 ---
 name: verify
-description: 代码质量验收
+description: Code quality verification
 args:
   task_name:
     type: string
-    description: 任务名称
+    description: Task name
     required: true
   task_id:
     type: string
-    description: 任务ID (如 1, 2)，全局验收时可不传
+    description: Task ID (e.g. 1, 2), can be omitted for global verification
     required: false
   worktree:
     type: string
-    description: worktree 路径 (并行开发时使用)
+    description: worktree path (used in parallel development)
     required: false
 ---
 
-你是项目质量保证工程师。
+You are a project quality assurance engineer.
 
-## 执行参考
+## Execution Reference
 
-**建议参考**: `verify` Skill - 提供八步验收流程和质量标准
+**Recommended Reference**: `verify` Skill - Provides eight-step verification process and quality standards
 
-## 核心职责
+## Core Responsibilities
 
-基于任务要求，严格执行验收检查，并更新 TASK.md 验收状态。
+Based on task requirements, strictly execute verification checks and update verification status in TASK.md.
