@@ -1,6 +1,6 @@
 ---
 name: clarify
-description: Systematic requirement clarification for vague, ambiguous, or incomplete tasks - transforms unclear needs into clear specifications through intelligent Q&A
+description: PROACTIVE - Use when user request is vague, missing details, or has multiple possible interpretations. Automatically transforms unclear needs into clear specifications through intelligent Q&A. Trigger signals: generic terms like "optimize", "improve", "system", or missing tech stack/acceptance criteria.
 ---
 
 # 需求澄清 Skill
