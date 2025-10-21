@@ -32,33 +32,12 @@ description: TDD-based code development standards and workflow - test-first appr
 5. 重构优化
 ```
 
-**测试覆盖要求**:
-- 单元测试覆盖率 >= 80%
-- 主要业务场景
-- 边界条件
-- 异常情况
-
-### 2. 代码质量
-
-- **函数长度**: ≤ 50 行
-- **圈复杂度**: ≤ 10
-- **注释**: 关键逻辑必须注释
-- **命名**: 清晰表达意图
-
 详见: `resources/code_standards.md`
 
-### 3. 契约遵守
+### 契约遵守
 
 - 严格按照 TASK.md 的输入输出契约
-- 接口签名与 DESIGN.md 一致
 - 数据结构符合定义
-
-### 4. 错误处理
-
-- 所有错误必须处理
-- 错误信息清晰
-- 不吞没异常
-- 合理使用 panic/error
 
 ## 详细流程
 
@@ -75,7 +54,7 @@ description: TDD-based code development standards and workflow - test-first appr
 <details>
 <summary>第二步: 检查任务状态</summary>
 
-→ 执行首次开发
+执行前必须读取 TASK.md 中的验收状态:
 
 </details>
 
@@ -93,8 +72,12 @@ description: TDD-based code development standards and workflow - test-first appr
 
 1. **基于验收标准编写测试用例**
 2. **覆盖主要场景和边界情况**
-3. **测试应该失败** (红灯)
 
+**测试覆盖尽量**:
+- 单元测试覆盖率 >= 80%
+- 主要业务场景
+- 边界条件
+- 异常情况
 
 </details>
 
@@ -151,29 +134,4 @@ description: TDD-based code development standards and workflow - test-first appr
 ## 资源文件
 
 - **代码规范**: `resources/code_standards.md` - 详细的代码质量标准
-- **状态检查**: `scripts/check_task_status.py` - 任务状态检查脚本
 
-## 常见语言规范速查
-
-### Go
-- 错误处理: `if err != nil { return fmt.Errorf("failed: %w", err) }`
-- 参数化查询: `db.Query("SELECT * FROM users WHERE id = ?", id)`
-- 测试: `func TestXxx(t *testing.T) { ... }`
-
-### JavaScript
-- 错误处理: `try { await op() } catch (e) { throw new Error(...) }`
-- Promise: `.then().catch(err => { ... })`
-- 测试: `describe('功能', () => { it('场景', () => { ... }) })`
-
-### Python
-- 错误处理: `try: ... except Exception as e: raise ValueError(...)`
-- with 语句: `with open('file') as f: ...`
-- 测试: `def test_xxx(self): ...`
-
-完整规范见 `resources/code_standards.md`
-
-## 输出产物
-
-- 功能代码文件
-- 测试文件 (覆盖率 >= 80%)
-- 必要的文档和注释

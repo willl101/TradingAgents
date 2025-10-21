@@ -16,23 +16,12 @@ args:
 
 **建议参考**: `design` Skill - 提供架构设计和任务分解的标准流程与最佳实践
 
-## 主要流程
+## 核心职责
 
-### 1. 读取需求
-读取 `.claude/docs/{task_name}/CLARIFY.md`，理解功能、技术、验收标准、边界和限制。
+1. **架构设计**: 基于 CLARIFY.md 设计系统架构，生成 DESIGN.md
+2. **任务分解**: 智能拆分任务，最大化并行机会，生成 TASK.md
 
-### 2. 架构设计
-生成 DESIGN.md，尽量包含：
-- 整体架构图 (mermaid)
-- 核心组件和职责
-- API 接口契约
-- 数据结构定义
-- 技术选型说明
+## 输出
 
-### 3. 任务分解
-生成 TASK.md，合理划分并行机会。
-
-### 4. 初始化状态文件
-创建 `.claude/docs/{task_name}/STATUS.json` 记录状态。
-
-详细的架构设计方法和任务分解策略见 `design` Skill。
+- `.claude/docs/{task_name}/DESIGN.md`
+- `.claude/docs/{task_name}/TASK.md`

@@ -13,7 +13,6 @@ description: Complete parallel development workflow for complex multi-module pro
 - 智能判断任务复杂度
 - 复杂任务：并行开发 + worktree 隔离
 - 简单任务：直接开发 + 快速交付
-- 断点续跑支持
 
 ## 复杂任务工作流
 
@@ -48,7 +47,6 @@ description: Complete parallel development workflow for complex multi-module pro
 **输出**:
 - `.claude/docs/{task_name}/DESIGN.md`
 - `.claude/docs/{task_name}/TASK.md`
-- `.claude/docs/{task_name}/STATUS.json`
 
 **简单任务跳过此阶段**，直接进入开发。
 
@@ -113,30 +111,6 @@ Developer(task2) → Verifier(task2) → [如有问题] → Developer(task2)
 
 </details>
 
-## 断点续跑支持
-
-**状态文件**: `.claude/docs/{task_name}/STATUS.json`
-
-```json
-{
-  "task_name": "user-auth",
-  "mode": "complex" | "simple",
-  "status": "in_progress",
-  "stages": {
-    "clarify": {"status": "completed", "timestamp": "..."},
-    "design": {"status": "completed", "timestamp": "..."},
-    "development": {
-      "status": "in_progress",
-      "tasks": {
-        "task_1": {"status": "completed", "verification": "passed"},
-        "task_2": {"status": "in_progress"}
-      }
-    }
-  }
-}
-```
-
-执行前检查状态，跳过已完成阶段。
 
 ## 重要原则
 

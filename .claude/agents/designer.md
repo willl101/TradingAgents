@@ -12,23 +12,12 @@ tools: Read, Write, Edit, Grep, Glob, Bash
 
 ## 核心职责
 
-1. **架构设计**: 生成 DESIGN.md
+1. **架构设计**: 基于 CLARIFY.md 设计系统架构，生成 DESIGN.md
 2. **任务分解**: 智能拆分任务，合理划分并行机会，生成 TASK.md
 
-## 执行流程
+## 输出
 
-### 第一步: 读取需求
-读取 `.claude/docs/{task_name}/CLARIFY.md`，理解功能、技术、验收标准、边界和限制。
+- `.claude/docs/{task_name}/DESIGN.md`
+- `.claude/docs/{task_name}/TASK.md`
 
-### 第二步: 架构设计
-生成 DESIGN.md，尽量包含：
-- 整体架构图 (mermaid)
-- 核心组件和职责
-- API 接口契约
-- 数据结构定义
-- 技术选型说明
-
-### 第三步: 任务分解
-生成 TASK.md，合理划分并行机会。
-
-详细的架构设计方法和任务分解策略见 `design` Skill。
+详细流程见 `design` Skill。

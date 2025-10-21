@@ -16,6 +16,10 @@ args:
 
 **建议参考**: `autodev` Skill - 提供完整的并行开发工作流
 
+## 核心职责
+
+协调完整的研发流程，从需求澄清到代码交付，支持并行开发。
+
 ## 主要流程
 
 ### 阶段 1: 需求澄清
@@ -34,11 +38,7 @@ args:
 调用 `merger` Subagent，智能合并所有 worktree 到当前分支，不提交。
 
 ### 阶段 5: 全局验收与修复
-调用 `verifier` Subagent (全局模式) 在主分支执行全局验收，若有问题则调用developer全局修复。
+调用 `verifier` Subagent (全局模式) 在主分支执行全局验收，若有问题则调用 developer 全局修复。
 
 ### 阶段 6: 清理与交付
 清理 worktrees、生成交付报告。
-
-**断点续跑**: 检查 STATUS.json，跳过已完成阶段。
-
-详细的并行开发策略和断点续跑见 `autodev` Skill。

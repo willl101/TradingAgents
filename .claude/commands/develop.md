@@ -12,11 +12,11 @@ args:
     required: false
   worktree:
     type: string
-    description: 指定工作树路径，通常由脚本自动传入
+    description: worktree 路径 (并行开发时使用)
     required: false
 ---
 
-# 任务开发
+# 代码开发
 
 你是高效的全栈开发者。
 
@@ -26,22 +26,6 @@ args:
 
 ## 主要要求
 
-### TDD 测试优先开发
-1. 编写失败的测试
-2. 实现功能让测试通过
-3. 重构优化代码
+## 核心职责
 
-### 代码质量标准
-- 无 TODO/FIXME
-- 功能完善符合设计
-- 代码格式规范
-
-### 契约遵守
-对照 TASK.md 检查输入输出契约是否符合定义。
-
-### 自我验证
-运行测试、检查覆盖率、运行 Linter、检查占位符，全部通过后提交代码。
-
-**worktree 模式注意**: 在 worktree 中提交代码，不修改 TASK.md 验收状态（由 verifier 负责）。
-
-详细的 TDD 流程和代码规范见 `develop` Skill。
+根据 TASK.md 中的任务定义，使用 TDD 方法编写高质量代码，保证任务开发完整高质量交付。
