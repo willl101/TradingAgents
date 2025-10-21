@@ -4,22 +4,35 @@
       "Bash(*)",
       "Write(*)",
       "Read(*)",
-      "Bash(find:*)",
-      "Bash(grep:*)",
-      "Bash(go build:*)",
-      "Bash(rm:*)",
-      "Bash(mv:*)",
-      "Bash(mkdir:*)",
-      "Bash(npm config set:*)",
-      "Bash(source:*)",
-      "Bash(ls:*)",
+      "Edit(*)",
+      "Bash(git:*)",
+      "Bash(npm run lint)",
+      "Bash(npm run test:*)",
       "Bash(go test:*)",
       "Bash(go list:*)",
-      "WebFetch(domain:bytedance.sg.larkoffice.com)"
+      "WebFetch(domain:bytedance.sg.larkoffice.com)",
+      "WebFetch(domain:*)"
     ],
-    "deny": []
+    "deny": [
+      "Read(./.env)",
+      "Bash(rm -rf *)"
+    ],
+    "ask": [
+      "Bash(git push:*)"
+    ]
   },
   "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit(*)|Write(*)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "prettier --write {file_path} 2>/dev/null || true"
+          }
+        ]
+      }
+    ],
     "Notification": [
       {
         "hooks": [
@@ -40,5 +53,6 @@
         ]
       }
     ]
-  }
+  },
+  "env": {}
 }
