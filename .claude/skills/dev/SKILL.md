@@ -53,18 +53,20 @@ description: PROACTIVE - Intelligent development workflow for all coding tasks. 
 </details>
 
 <details>
-<summary>阶段 3: 并行开发</summary>
+<summary>阶段 3: 并行开发所有任务</summary>
 
-**前置准备**:
-1. 解析 TASK.md，提取所有任务 ID
+1. 解析 TASK.md，提取所有任务 ID，不能遗漏，
 2. 为每个任务创建独立 worktree:
    ```bash
    git worktree add .worktrees/task-{id} -b feature/{task_name}-task{id}
    ```
 
-**并行执行** (关键):
-- 使用 Task 工具一次性并行调用所有 `implementer` Subagent
+
+**第三步：并行开发单个task**
+**并行执行**（关键）：
+- 使用 Task 工具**一次性并行调用所有** `implementer` Subagent
 - 每个 Implementer 在独立 worktree 中工作
+- subagent开发任务时不用考虑依赖关系，可以有因为依赖其它任务的报错
 
 **开发-验收循环**:
 ```
@@ -72,6 +74,15 @@ Implementer(task1) → Verifier(task1) → [如有问题] → Implementer(task1)
 Implementer(task2) → Verifier(task2) → [如有问题] → Implementer(task2)
 ...
 (所有任务并行执行)
+```
+
+**第四步：完成度检测**
+
+**在所有task开发完成后**：
+```
+1. 检查 TASK.md 中所有任务的状态
+2. 统计：已完成 X / 总共 Y 个任务
+3. 如果还有未完成任务继续并行开发
 ```
 
 </details>
