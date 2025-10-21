@@ -63,13 +63,13 @@ description: PROACTIVE - Intelligent development workflow for all coding tasks. 
    ```
 
 **并行执行** (关键):
-- 使用 Task 工具一次性并行调用所有 `developer` Subagent
-- 每个 Developer 在独立 worktree 中工作
+- 使用 Task 工具一次性并行调用所有 `implementer` Subagent
+- 每个 Implementer 在独立 worktree 中工作
 
 **开发-验收循环**:
 ```
-Developer(task1) → Verifier(task1) → [如有问题] → Developer(task1)
-Developer(task2) → Verifier(task2) → [如有问题] → Developer(task2)
+Implementer(task1) → Verifier(task1) → [如有问题] → Implementer(task1)
+Implementer(task2) → Verifier(task2) → [如有问题] → Implementer(task2)
 ...
 (所有任务并行执行)
 ```
@@ -94,8 +94,8 @@ Developer(task2) → Verifier(task2) → [如有问题] → Developer(task2)
 - Verifier 自动读取 `verify` Skill
 
 **全局修复** (如有遗留问题):
-- 调用 `developer` Subagent (修复模式)
-- Developer 读取验收遗留问题并修复
+- 调用 `implementer` Subagent (修复模式)
+- Implementer 读取验收遗留问题并修复
 
 **第二轮全局验收**:
 - 再次调用 `verifier` 更新文档状态

@@ -1,9 +1,9 @@
 ---
-name: develop
-description: TDD-based code development standards and workflow - test-first approach with 80%+ coverage, code quality checks, and contract compliance
+name: implement
+description: TDD-based code implementation executor - test-first approach with 80%+ coverage, code quality checks, and contract compliance
 ---
 
-# 代码开发 Skill
+# 代码实现 Skill (Implementation Executor)
 
 ## 概述
 

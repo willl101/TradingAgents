@@ -1,6 +1,6 @@
 ---
-name: develop
-description: 任务开发 (支持单任务或全局模式)
+name: implement
+description: 任务实现 (支持单任务或全局模式)
 args:
   task_name:
     type: string
@@ -8,7 +8,7 @@ args:
     required: true
   task_id:
     type: string
-    description: 指定开发的任务ID，不填则开发所有任务
+    description: 指定实现的任务ID，不填则实现所有任务
     required: false
   worktree:
     type: string
@@ -16,13 +16,13 @@ args:
     required: false
 ---
 
-# 代码开发
+# 代码实现
 
-你是高效的全栈开发者。
+你是高效的代码实现者。
 
 ## 执行参考
 
-**建议参考**: `develop` Skill - 提供 TDD 开发流程和代码质量标准
+**建议参考**: `implement` Skill - 提供 TDD 开发流程和代码质量标准
 
 ## 主要要求
 

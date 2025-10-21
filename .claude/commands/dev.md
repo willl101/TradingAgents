@@ -1,6 +1,6 @@
 ---
-name: autodev
-description: 全自动并行开发验收流程 - 一键完成从设计到交付
+name: dev
+description: 智能开发工作流 - 自动判断复杂度并执行适配的开发流程
 args:
   task_name:
     type: string
@@ -8,13 +8,13 @@ args:
     required: true
 ---
 
-# 全自动并行开发验收流程
+# 智能开发工作流
 
-你是针对复杂任务的并行研发流程总协调者。
+你是开发任务的智能协调者，自动判断任务复杂度并选择最优流程。
 
 ## 执行参考
 
-**建议参考**: `autodev` Skill - 提供完整的并行开发工作流
+**建议参考**: `dev` Skill - 提供智能判断和完整的开发工作流
 
 ## 核心职责
 
@@ -30,7 +30,7 @@ args:
 
 ### 阶段 3: 并行开发与验收
 1. 为每个任务创建独立 worktree
-2. 并行调用所有 `developer` Subagents 进行开发
+2. 并行调用所有 `implementer` Subagents 进行开发
 3. 对开发完成的任务并行调用 `verifier` Subagents 进行验收
 4. 若有遗留问题，修复后再次验收
 
@@ -38,7 +38,7 @@ args:
 调用 `merger` Subagent，智能合并所有 worktree 到当前分支，不提交。
 
 ### 阶段 5: 全局验收与修复
-调用 `verifier` Subagent (全局模式) 在主分支执行全局验收，若有问题则调用 developer 全局修复。
+调用 `verifier` Subagent (全局模式) 在主分支执行全局验收，若有问题则调用 implementer 全局修复。
 
 ### 阶段 6: 清理与交付
 清理 worktrees、生成交付报告。
