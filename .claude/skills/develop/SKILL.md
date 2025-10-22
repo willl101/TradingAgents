@@ -1,6 +1,6 @@
 ---
 name: develop
-description: Workflow orchestration skill that coordinates complete parallel development from clarification to delivery. Automatically triggered for complex feature development. Manages design, parallel implementation in git worktrees, quality verification, and intelligent merging. Use /develop for explicit control.
+description: PROACTIVELY USE THIS SKILL for any feature development, data integration, system implementation, or multi-step development task (including 开发/集成/实现/构建 requests). Orchestrates full workflow - clarifies requirements, designs architecture, implements in parallel git worktrees, verifies quality, and merges. Essential for data ingestion pipelines, API integrations, and complex features. Use /develop for explicit control. (project)
 ---
 
 # Develop Skill - Orchestration Workflow

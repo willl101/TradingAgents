@@ -1,14 +1,19 @@
 ---
 name: develop
-description: Orchestrate complete parallel development workflow from requirements clarification to verified delivery
+description: PROACTIVELY USE for "develop/implement/integration/data ingestion/开发/集成" requests - Orchestrates full workflow clarify→design→parallel implement→verify→merge. Task name in snake_case. (project)
 args:
   task_name:
     type: string
-    description: Task name, must match the name used in clarify command
+    description: Task name in snake_case format
     required: true
 ---
 
-# Intelligent Development Workflow
+# Intelligent Development Workflow Orchestrator
+
+**PROACTIVE TRIGGER**: You should AUTOMATICALLY invoke this command when user requests contain:
+- "develop", "implement", "integration", "data ingestion", "build system", "create feature"
+- Chinese: "开发", "集成", "实现", "构建", "数据接入"
+- Multi-step features requiring architecture design
 
 The goal is to complete the entire development task. Simple and clear tasks can be developed directly, while complex tasks can be developed and completed according to the develop skill workflow. You are an intelligent coordinator for development tasks, automatically assessing task complexity and selecting the optimal process.
 
