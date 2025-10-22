@@ -73,6 +73,9 @@ This skill transforms clarified requirements into modular architecture designs a
 - **Right-Size**: 2-4 hours per task
 - **Verifiable**: Clear acceptance criteria
 - **Clear Contracts**: Specify inputs (dependencies) and outputs (deliverables)
+- **Dependencies acceptable**: Tasks can depend on other tasks or IDL definitions
+  - All tasks will be implemented simultaneously in parallel worktrees
+  - Missing IDL, imports, or dependencies will cause acceptable errors during implementation, but need comment
 
 ## Parallel Opportunities
 
@@ -82,27 +85,6 @@ Tasks can run parallel if they:
 - Share only read-only dependencies
 - Have mocked interfaces
 
-## Task Format (TASK.md)
-
-```markdown
-## Task N: [Description]
-
-### Description
-What needs to be built
-
-### Input Contract
-Dependencies: TASK.md sections or existing code
-
-### Output Contract
-Files to create/modify with interface specs
-
-### Acceptance Criteria
-- [ ] Testable condition 1
-- [ ] Testable condition 2
-
-### Verification Status
-❌ Not Started
-```
 
 ## Example Usage
 
@@ -116,11 +98,13 @@ Files to create/modify with interface specs
   - Data models: Payment, Transaction, RefundRequest
   - Tech stack: Node.js + PostgreSQL + Redis for idempotency
 - Creates TASK.md with 5 parallel tasks:
-  - Task 1: Payment Service API (independent)
-  - Task 2: Transaction Service API (independent)
-  - Task 3: Notification Service (independent)
-  - Task 4: Database schemas (prerequisite for Tasks 1-3)
-  - Task 5: Integration tests (depends on Tasks 1-3)
+  - Task 1: Payment Service API
+  - Task 2: Transaction Service API
+  - Task 3: Notification Service
+  - Task 4: Database schemas
+  - Task 5: Integration tests
+
+**Note**: All 5 tasks implemented simultaneously. Tasks 1-3 may have errors due to missing schemas from Task 4, Task 5 may have import errors from Tasks 1-3. These errors are acceptable and resolved after merge.
 
 **Output**: Ready for parallel implementation in 5 worktrees
 
@@ -140,62 +124,8 @@ Files to create/modify with interface specs
 ## Best Practices
 
 1. **Design contracts first**: Define all interfaces before decomposing tasks
-2. **Minimize dependencies**: Prefer read-only dependencies over write dependencies
-3. **Right-size tasks**: Target 2-4 hours to balance granularity and overhead
-4. **Document assumptions**: Make integration points and constraints explicit
-5. **Validate parallelizability**: Ensure tasks truly modify different files/modules
-
-## DESIGN.md Must Include
-
-- Architecture diagram (use mermaid syntax)
-- Component responsibilities
-- API contracts (method signatures, REST endpoints)
-- Data structures (request/response models, DB schemas)
-- Tech stack decisions with rationale
-
-## Task Decomposition Principles
-
-- **Independence First**: Maximize parallel work (different files/modules)
-- **Right-Size**: 2-4 hours per task
-- **Verifiable**: Clear acceptance criteria
-- **Clear Contracts**: Specify inputs (dependencies) and outputs (deliverables)
-
-## Parallel Opportunities
-
-Tasks can run parallel if they:
-- Modify different files
-- Work on different modules
-- Share only read-only dependencies
-- Have mocked interfaces
-
-## Task Format (TASK.md)
-
-```markdown
-## Task N: [Description]
-
-### Description
-What needs to be built
-
-### Input Contract
-Dependencies: TASK.md sections or existing code
-
-### Output Contract
-Files to create/modify with interface specs
-
-### Acceptance Criteria
-- [ ] Testable condition 1
-- [ ] Testable condition 2
-
-### Verification Status
-❌ Not Started
-```
-
-## Limitations
-
-- Task decomposition quality depends on requirements clarity in CLARIFY.md
-- Cannot guarantee perfect parallelism (some dependencies are unavoidable)
-- Assumes git worktree workflow (tasks designed for isolated branches)
-- Parallel task count limited by system worktree capacity (typically 4-8 concurrent)
+2. **Right-size tasks**: Target 2-4 hours to balance granularity and overhead
+3. **Document assumptions**: Make integration points and constraints explicit
 
 ## Resources
 

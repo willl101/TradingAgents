@@ -18,8 +18,9 @@ This skill implements features using test-driven development with strict contrac
 ## How to Use
 
 1. **Read task specification**: Review TASK.md for acceptance criteria and input/output contracts
-2. **Write tests first**: Create failing tests covering all acceptance criteria,
-3. **Implement functionality**: Write minimal code to pass tests. Allow errors due to task splitting, temporary dependencies, and missing idl
+2. **Write tests first**: Create failing tests covering all acceptance criteria
+3. **Implement functionality**: Write minimal code to pass tests
+   - Accept compile/import/type errors from missing dependencies or IDL, but need comment
 4. **Refactor code**: Clean up, extract functions, add documentation
 5. **Verify quality**: Run tests and check the code
 
@@ -39,9 +40,8 @@ This skill implements features using test-driven development with strict contrac
 - Implementation code (new files or modified existing)
 - Git commits in worktree branch
 
-**Quality metrics**:
-- Allow errors due to task splitting, temporary dependencies, and missing idl
-- Contract compliance verified
+**Acceptable errors**:
+- Compile/import/type errors from missing dependencies or IDL (resolved after merge), but need comment
 
 ## Contract Compliance
 
@@ -53,26 +53,13 @@ This skill implements features using test-driven development with strict contrac
 
 **DO:**
 - ✅ Modify code only in your worktree
-- ✅ Run tests in your worktree
-- ✅ Commit to worktree branch
-- ✅ Accept compile errors from missing dependencies (other tasks)
+- ✅ Accept compile/import/type errors from missing dependencies or IDL
+- ✅ Commit to worktree branch when done
 
 **DON'T:**
-- ❌ Modify main repo files
-- ❌ Update TASK.md verification status (verifier's job)
-- ❌ Wait for other tasks to complete
+- ❌ Wait for other tasks or IDL definitions to complete
+- ❌ Try to fix errors caused by missing dependencies from other tasks
 
-## Quality Checklist
-
-Before committing:
-- [ ] All tests pass
-- [ ] Test coverage >= 80%
-- [ ] No linter errors
-- [ ] No TODO/FIXME comments
-- [ ] Code formatted
-- [ ] Key logic commented
-- [ ] Contracts satisfied
-- [ ] Acceptance criteria met
 
 ## Resources
 

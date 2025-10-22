@@ -77,6 +77,10 @@ graph TD
 - Requires architecture design
 - Benefits from parallel development
 
+## Task Completion Requirements
+
+**MANDATORY COMPLETION RULE**: All tasks in TASK.md must be completed to 100% unless explicitly marked.
+
 ## Subagent-Skill Mapping
 
 This orchestrator uses specialized subagents, each automatically loading their corresponding skill:
@@ -118,17 +122,20 @@ This orchestrator uses specialized subagents, each automatically loading their c
 
 ### Phase 3: Parallel Implementation
 
-**Step 1 - Create Worktrees:**
+**Step 1 - Create ALL Worktrees:**
 ```bash
-# For each task N in TASK.md
-git worktree add .worktrees/task-N -b feature/{task_name}-taskN
+# Create worktrees for all tasks in TASK.md
+TASK_COUNT=$(grep -c "^## Task" .claude/docs/{task_name}/TASK.md)
+for i in $(seq 1 $TASK_COUNT); do
+  git worktree add .worktrees/task-$i -b feature/{task_name}-task$i
+done
 ```
 
 **Step 2 - Parallel Development (CRITICAL):**
-- Use Task tool to invoke **ALL** `implementer` subagents **in parallel** (single message with multiple Task calls)
-- Each implementer subagent automatically loads `implement` skill
+- **MUST** invoke **ALL** `implementer` subagents in **one message** (N Task calls)
+- Do NOT batch or delay tasks due to dependencies
 - Each implementer works in isolated worktree
-- Implementers don't wait for dependencies (OK to have compile errors from missing dependent code)
+- IDL/import/type errors from missing dependencies are acceptable
 
 **Step 3 - Per-Task Verification Loop:**
 ```
@@ -139,10 +146,9 @@ implementer(task2) → verifier(task2) → [issues?] → implementer(task2) fix
 - Each verifier subagent automatically loads `verify` skill
 
 **Step 4 - Completion Check:**
-After all agents finish:
 - Count completed tasks in TASK.md
-- If incomplete → Re-invoke implementers for remaining tasks
-- Proceed when all tasks verified
+- **REQUIREMENT**: ALL tasks must be completed (100%)
+- If any task incomplete → Re-invoke implementers for failed/incomplete tasks
 
 ### Phase 4: Intelligent Merge
 
@@ -174,7 +180,7 @@ rm -rf .worktrees/{task_name}*
 git worktree prune
 ```
 
-**Deliver**: Notify user of completion with summary
+**Deliver**: Notify user of completion with concise summary
 
 ## Example Usage
 
@@ -205,9 +211,8 @@ git worktree prune
 
 **Phase 3 - Parallel Implementation**:
 - Create 5 worktrees: `.worktrees/task-1/` through `.worktrees/task-5/`
-- Invoke 5 `implementer` subagents in parallel (single message, 5 Task calls)
+- Invoke ALL 5 `implementer` subagents
 - Each implementer:
-  - Reads TASK.md acceptance criteria
   - Writes tests first (TDD)
   - Implements functionality
   - Commits to worktree branch
@@ -242,8 +247,8 @@ git worktree prune
 
 1. **Assess complexity first**: Don't over-engineer simple tasks with full workflow
 2. **Ensure requirements clarity**: Better to spend time in Phase 1 than rework in Phase 5
-3. **Trust parallel execution**: Compile errors in worktrees are expected, merge resolves them
-4. **Invoke subagents in parallel**: Use single message with multiple Task calls for concurrent work
+3. **Trust parallel execution**: IDL/import/type errors in worktrees are expected, merge resolves them
+4. **Invoke ALL implementers at once**
 5. **Don't skip verification**: Every task must be verified before merge
 
 ## Subagent-Skill Mapping
