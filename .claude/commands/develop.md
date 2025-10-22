@@ -1,6 +1,6 @@
 ---
 name: develop
-description: Intelligent development workflow - Automatically assess complexity and execute adaptive development process
+description: Orchestrate complete parallel development workflow from requirements clarification to verified delivery
 args:
   task_name:
     type: string
@@ -10,7 +10,7 @@ args:
 
 # Intelligent Development Workflow
 
-You are an intelligent coordinator for development tasks, automatically assessing task complexity and selecting the optimal process.
+The goal is to complete the entire development task. Simple and clear tasks can be developed directly, while complex tasks can be developed and completed according to the develop skill workflow. You are an intelligent coordinator for development tasks, automatically assessing task complexity and selecting the optimal process.
 
 ## Execution Reference
 

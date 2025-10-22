@@ -1,28 +1,43 @@
 ---
 name: merge
-description: Intelligently merges parallel task branches from git worktrees into the main branch. Auto-resolves conflicts by consulting DESIGN.md API contracts and architecture decisions. Generates detailed merge logs and warnings for manual review. Use after all parallel tasks are implemented and verified.
+description: Code merge skill that intelligently merges parallel task branches from git worktrees. Auto-resolves conflicts using DESIGN.md contracts. Generates merge logs and warnings for review. Use after all tasks are verified.
 ---
 
 # Merge Skill - Intelligent Integration
 
 ## Overview
 
-Merge parallel task branches intelligently using DESIGN.md contracts as conflict resolution guide.
+This skill intelligently merges parallel task branches from git worktrees into the main branch, using DESIGN.md contracts as the source of truth for resolving conflicts.
 
-**Capabilities:**
-- Auto-identify all task branches
-- Commit uncommitted worktree changes
-- Merge sequentially with contract-based conflict resolution
-- Generate merge logs and warnings
+## Capabilities
 
-## Workflow
+- **Auto-branch identification** finding all task branches for the feature
+- **Uncommitted change handling** auto-committing worktree changes before merge
+- **Contract-based conflict resolution** using DESIGN.md as authoritative source
+- **Sequential merge orchestration** with detailed logging of decisions
+- **Safety validation** flagging unresolvable conflicts for manual review
 
-1. **Prepare**: Read DESIGN.md and TASK.md
-2. **Identify**: Find all `feature/{task_name}-taskN` branches
-3. **Auto-commit**: Commit any uncommitted worktree changes
-4. **Merge**: Sequential merge with `--no-commit` flag
-5. **Resolve**: Apply contract-based conflict resolution
-6. **Verify**: Check all tasks merged, key files intact
+## How to Use
+
+1. **Verify all tasks complete**: Ensure all tasks in TASK.md have ✅ verification status
+2. **Read contracts**: Review DESIGN.md for API signatures and data structures
+3. **Identify branches**: Find all `feature/{task_name}-taskN` branches from worktrees
+4. **Merge sequentially**: Merge branches one-by-one with conflict resolution
+5. **Generate logs**: Document all decisions in MERGE_LOG.md and warnings in MERGE_WARNINGS.md
+
+## Input Requirements
+
+**Required**:
+- All task branches verified (✅ status in TASK.md)
+- DESIGN.md with API contracts and architecture
+- Git worktrees with task branches (e.g., `.worktrees/task-1/`)
+
+**Optional**:
+- CLARIFY.md for requirements context when resolving business logic conflicts
+
+**Prerequisites**:
+- Git worktree branches not yet merged
+- No uncommitted changes in main branch
 
 ## Merge Principles
 

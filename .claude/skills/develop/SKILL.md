@@ -1,13 +1,52 @@
 ---
 name: develop
-description: PROACTIVELY USE THIS for any feature development, system integration, or multi-step implementation task. Orchestrates full workflow - clarifies requirements, designs architecture, implements in parallel git worktrees, verifies quality, and merges. Handles complex tasks with 3+ components or when user says develop/build/implement/integrate. Essential for GetYourGuide integration, API development, system features.
+description: Workflow orchestration skill that coordinates complete parallel development from clarification to delivery. Automatically triggered for complex feature development. Manages design, parallel implementation in git worktrees, quality verification, and intelligent merging. Use /develop for explicit control.
 ---
 
 # Develop Skill - Orchestration Workflow
 
 ## Overview
 
-Intelligent development orchestrator that automatically assesses task complexity and executes the optimal workflow - from requirements clarification to parallel implementation and quality verification.
+This skill orchestrates the complete development lifecycle for complex features, coordinating requirements clarification, architecture design, parallel implementation in git worktrees, quality verification, and intelligent merging.
+
+## Capabilities
+
+- **Complexity assessment** to determine simple vs. complex development approach
+- **Requirements clarification** ensuring specifications are complete before design
+- **Parallel task orchestration** managing multiple concurrent implementations
+- **Quality verification loops** ensuring each task and final integration meets standards
+- **Intelligent merging** resolving conflicts using architecture contracts
+- **Worktree lifecycle management** creating, using, and cleaning up isolated branches
+
+## How to Use
+
+1. **Assess complexity**: Determine if task is simple (direct implementation) or complex (full workflow)
+2. **Clarify requirements**: Ensure CLARIFY.md exists and is complete, or create it
+3. **Orchestrate phases**: Execute 6-phase workflow using specialized subagents
+4. **Monitor progress**: Track task completion and verification status
+5. **Deliver results**: Clean up worktrees and summarize completion
+
+## Input Requirements
+
+**Required**:
+- Task name (alphanumeric with underscores)
+
+**Optional**:
+- High-level feature description or requirements
+- Existing CLARIFY.md (will be created if missing)
+- Architecture constraints or preferences
+
+**Prerequisites**:
+- Git repository initialized
+- `.claude/docs/` directory exists (created if needed)
+- All required development tools (tests, linter) configured
+
+## Output Artifacts
+
+**Generated files**:
+- `.claude/docs/{task_name}/CLARIFY.md` - Requirements specification
+- `.claude/docs/{task_name}/DESIGN.md` - Architecture and API contracts
+- `.claude/docs/{task_name}/TASK.md` - Task breakdown with verification status
 
 ```mermaid
 graph TD
@@ -136,3 +175,86 @@ git worktree prune
 ```
 
 **Deliver**: Notify user of completion with summary
+
+## Example Usage
+
+### Scenario 1: GetYourGuide Integration (Complex Feature)
+**User request**: "Develop the GetYourGuide integration system"
+**Workflow execution**:
+
+**Phase 1 - Clarify Requirements**:
+- Check: No existing CLARIFY.md found
+- Create CLARIFY.md with questions:
+  - Q1: Which GetYourGuide APIs needed? (Activities search, Booking, Reviews)
+  - Q2: Authentication method? (API key)
+  - Q3: Data synchronization? (Real-time vs batch)
+- User answers, finalize requirements
+
+**Phase 2 - Design Architecture**:
+- Invoke `designer` subagent
+- Generate DESIGN.md:
+  - Components: APIClient, ActivityService, BookingService, SyncService
+  - API contracts: `searchActivities()`, `createBooking()`, `syncData()`
+  - Data models: Activity, Booking, SyncStatus
+- Generate TASK.md with 5 parallel tasks:
+  - Task 1: GetYourGuide API client (HTTP wrapper)
+  - Task 2: Activity search service
+  - Task 3: Booking service
+  - Task 4: Data sync service
+  - Task 5: Integration tests
+
+**Phase 3 - Parallel Implementation**:
+- Create 5 worktrees: `.worktrees/task-1/` through `.worktrees/task-5/`
+- Invoke 5 `implementer` subagents in parallel (single message, 5 Task calls)
+- Each implementer:
+  - Reads TASK.md acceptance criteria
+  - Writes tests first (TDD)
+  - Implements functionality
+  - Commits to worktree branch
+- Invoke 5 `verifier` subagents in parallel
+- All tasks verified ✅
+
+**Phase 4 - Intelligent Merge**:
+- Invoke `merger` subagent
+- Merge all 5 branches:
+  - Tasks 1-4: Clean merge (different files)
+  - Task 5: Minor conflict in test configuration (resolved using DESIGN.md)
+- Generate MERGE_LOG.md
+
+**Phase 5 - Global Verification**:
+- Invoke `verifier` subagent (global mode)
+- Run full integration test suite: ✅ All tests pass
+- Check coverage: 88% (exceeds 80% requirement)
+- No issues found
+
+**Phase 6 - Cleanup**:
+- Remove worktrees
+- Notify user: "GetYourGuide integration complete. 5 services implemented with 88% test coverage."
+
+### Scenario 2: Simple Bug Fix (Direct Implementation)
+**User request**: "Fix the login button alignment"
+**Complexity assessment**: Simple (single file CSS change)
+**Workflow**: Skip orchestration, implement directly:
+1. Edit `src/styles/login.css`
+2. Run tests
+
+## Best Practices
+
+1. **Assess complexity first**: Don't over-engineer simple tasks with full workflow
+2. **Ensure requirements clarity**: Better to spend time in Phase 1 than rework in Phase 5
+3. **Trust parallel execution**: Compile errors in worktrees are expected, merge resolves them
+4. **Invoke subagents in parallel**: Use single message with multiple Task calls for concurrent work
+5. **Don't skip verification**: Every task must be verified before merge
+
+## Subagent-Skill Mapping
+
+This orchestrator uses specialized subagents, each automatically loading their corresponding skill:
+
+| Subagent Type | Skill Loaded | Phase | Purpose |
+|---------------|--------------|-------|---------|
+| `designer` | `design` | Phase 2 | Architecture design & task decomposition |
+| `implementer` | `implement` | Phase 3 | TDD implementation in worktrees |
+| `verifier` | `verify` | Phase 3 & 5 | Quality verification |
+| `merger` | `merge` | Phase 4 | Intelligent merge with conflict resolution |
+
+**Usage**: When invoking subagents via Task tool, use `subagent_type` parameter matching the table above.
